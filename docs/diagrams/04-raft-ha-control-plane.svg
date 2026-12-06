@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 740" width="1280" height="740">
+  <defs>
+    <style>
+      .t-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #1d1d1f; }
+      .t-sub   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #6e6e73; }
+      .t-lbl   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1d1d1f; }
+      .t-mono  { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+      .t-pill  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f3f7"/><stop offset="50%" stop-color="#dde1e8"/><stop offset="100%" stop-color="#c3c9d4"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6577"/><stop offset="100%" stop-color="#2e3748"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2438"/><stop offset="100%" stop-color="#0f1422"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fecaca"/><stop offset="55%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fca5a5"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0071e3"/></marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83b28"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/></marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
+  </defs>
+<rect x="0" y="0" width="1280" height="740" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="20" y="16" width="1240" height="64" rx="10" fill="#fbfbfd" stroke="#ebedf2" stroke-width="1"/>
+<rect x="20" y="16" width="5" height="64" rx="2.5" fill="#b83b28"/>
+<text x="40" y="42" class="t-title" font-size="18">Raft Consensus, Batched Log Replication &amp; Leader Failover</text>
+<text x="40" y="64" class="t-sub" font-size="12">3-Replica Head StatefulSet · Group-Commit Batching (128 / 10ms) · Deterministic ClusterScheduler State Machine</text>
+<rect x="20" y="96" width="360" height="412" rx="14" fill="#faf5ff" stroke="#6d28d9" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="34" y="118" class="t-pill" font-size="10.5" fill="#6d28d9" letter-spacing="0.06em">1 · BATCHED INGRESS (RAFTCONSENSUS)</text>
+<g transform="translate(124,150)" filter="url(#cardShadow)">
+<rect x="0" y="0" width="150" height="50" rx="12" fill="#faf5ff" stroke="#6d28d9" stroke-width="1.8"/>
+<rect x="10" y="9" width="28" height="32" rx="6" fill="url(#violetGrad)" stroke="#4c1d95" stroke-width="1"/>
+<text x="24" y="29" text-anchor="middle" class="t-mono" font-size="9.5" fill="#ffffff">T1</text>
+<rect x="44" y="9" width="28" height="32" rx="6" fill="url(#violetGrad)" stroke="#4c1d95" stroke-width="1"/>
+<text x="58" y="29" text-anchor="middle" class="t-mono" font-size="9.5" fill="#ffffff">T2</text>
+<rect x="78" y="9" width="28" height="32" rx="6" fill="url(#violetGrad)" stroke="#4c1d95" stroke-width="1"/>
+<text x="92" y="29" text-anchor="middle" class="t-mono" font-size="9.5" fill="#ffffff">T3</text>
+<rect x="112" y="9" width="28" height="32" rx="6" fill="url(#violetGrad)" stroke="#4c1d95" stroke-width="1"/>
+<text x="126" y="29" text-anchor="middle" class="t-mono" font-size="9.5" fill="#ffffff">T4</text>
+</g>
+<text x="199" y="218" text-anchor="middle" class="t-lbl" font-size="12">pending_batch_ Queue</text>
+<text x="199" y="234" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">kMaxBatchSize=128 · 10ms wait</text>
+<g filter="url(#cardShadow)"><rect x="38" y="266" width="324" height="224" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="38" y="266" width="324" height="4" rx="2" fill="#6d28d9"/></g>
+<text x="52" y="290" class="t-lbl" font-size="12" fill="#6d28d9">Group-Commit Pipeline</text>
+<text x="52" y="310" class="t-mono" font-size="10" fill="#374151">replicate(OrionLogEntry) -&gt; future&lt;bool&gt;</text>
+<text x="52" y="327" class="t-mono" font-size="10" fill="#374151">Non-blocking: returns future to gRPC</text>
+<text x="52" y="344" class="t-mono" font-size="10" fill="#374151">batch_worker_ flushes on &gt;=128 or 10ms</text>
+<text x="52" y="361" class="t-mono" font-size="10" fill="#374151">Drops mu_ during parallel AppendEntries</text>
+<text x="52" y="378" class="t-mono" font-size="10" fill="#374151">Single-node fast path applies directly</text>
+<text x="52" y="395" class="t-mono" font-size="10" fill="#374151">--standalone bypasses Raft completely</text>
+<rect x="436" y="96" width="824" height="412" rx="14" fill="#fff7f6" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="450" y="118" class="t-pill" font-size="10.5" fill="#b83b28" letter-spacing="0.06em">2 · 3-REPLICA RAFT GROUP (ORION-HEAD-0 .. ORION-HEAD-2)</text>
+<g transform="translate(488,168)" filter="url(#cardShadow)">
+<polygon points="10,-8 118,-8 110,0 0,0" fill="#64748b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110,0 118,-8 118,88 110,96" fill="#1e293b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="0" y="0" width="110" height="96" rx="7" fill="url(#rackGrad)" stroke="#334155" stroke-width="1.5"/>
+<rect x="10" y="9" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="13.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="16" r="1.2" fill="#475569"/>
+<circle cx="55" cy="16" r="1.2" fill="#475569"/>
+<circle cx="62" cy="16" r="1.2" fill="#475569"/>
+<circle cx="69" cy="16" r="1.2" fill="#475569"/>
+<circle cx="94" cy="16" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="16" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="29" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="33.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="36" r="1.2" fill="#475569"/>
+<circle cx="55" cy="36" r="1.2" fill="#475569"/>
+<circle cx="62" cy="36" r="1.2" fill="#475569"/>
+<circle cx="69" cy="36" r="1.2" fill="#475569"/>
+<circle cx="94" cy="36" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="36" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="49" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="53.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="56" r="1.2" fill="#475569"/>
+<circle cx="55" cy="56" r="1.2" fill="#475569"/>
+<circle cx="62" cy="56" r="1.2" fill="#475569"/>
+<circle cx="69" cy="56" r="1.2" fill="#475569"/>
+<circle cx="94" cy="56" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="56" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="69" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="73.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="76" r="1.2" fill="#475569"/>
+<circle cx="55" cy="76" r="1.2" fill="#475569"/>
+<circle cx="62" cy="76" r="1.2" fill="#475569"/>
+<circle cx="69" cy="76" r="1.2" fill="#475569"/>
+<circle cx="94" cy="76" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="76" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+</g>
+<text x="544" y="282" text-anchor="middle" class="t-lbl" font-size="12">orion-head-0</text>
+<text x="544" y="298" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">Leader · :50050</text>
+<rect x="511.4" y="134.0" width="65.2" height="22" rx="11" fill="#fee2e2" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1"/>
+<text x="544.0" y="149.0" text-anchor="middle" class="t-pill" font-size="10" fill="#b83b28">LEADER</text>
+<g transform="translate(816,146)" filter="url(#cardShadow)">
+<polygon points="10,-8 118,-8 110,0 0,0" fill="#64748b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110,0 118,-8 118,88 110,96" fill="#1e293b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="0" y="0" width="110" height="96" rx="7" fill="url(#rackGrad)" stroke="#334155" stroke-width="1.5"/>
+<rect x="10" y="9" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="13.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="16" r="1.2" fill="#475569"/>
+<circle cx="55" cy="16" r="1.2" fill="#475569"/>
+<circle cx="62" cy="16" r="1.2" fill="#475569"/>
+<circle cx="69" cy="16" r="1.2" fill="#475569"/>
+<circle cx="94" cy="16" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="16" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="29" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="33.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="36" r="1.2" fill="#475569"/>
+<circle cx="55" cy="36" r="1.2" fill="#475569"/>
+<circle cx="62" cy="36" r="1.2" fill="#475569"/>
+<circle cx="69" cy="36" r="1.2" fill="#475569"/>
+<circle cx="94" cy="36" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="36" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="49" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="53.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="56" r="1.2" fill="#475569"/>
+<circle cx="55" cy="56" r="1.2" fill="#475569"/>
+<circle cx="62" cy="56" r="1.2" fill="#475569"/>
+<circle cx="69" cy="56" r="1.2" fill="#475569"/>
+<circle cx="94" cy="56" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="56" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="69" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="73.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="76" r="1.2" fill="#475569"/>
+<circle cx="55" cy="76" r="1.2" fill="#475569"/>
+<circle cx="62" cy="76" r="1.2" fill="#475569"/>
+<circle cx="69" cy="76" r="1.2" fill="#475569"/>
+<circle cx="94" cy="76" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="76" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+</g>
+<text x="872" y="260" text-anchor="middle" class="t-lbl" font-size="12">orion-head-1</text>
+<text x="872" y="276" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">Follower · :50050</text>
+<rect x="832.2" y="112.0" width="79.6" height="22" rx="11" fill="#e0f2fe" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1"/>
+<text x="872.0" y="127.0" text-anchor="middle" class="t-pill" font-size="10" fill="#0071e3">FOLLOWER</text>
+<g transform="translate(1082,146)" filter="url(#cardShadow)">
+<polygon points="10,-8 118,-8 110,0 0,0" fill="#64748b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110,0 118,-8 118,88 110,96" fill="#1e293b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="0" y="0" width="110" height="96" rx="7" fill="url(#rackGrad)" stroke="#334155" stroke-width="1.5"/>
+<rect x="10" y="9" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="13.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="16" r="1.2" fill="#475569"/>
+<circle cx="55" cy="16" r="1.2" fill="#475569"/>
+<circle cx="62" cy="16" r="1.2" fill="#475569"/>
+<circle cx="69" cy="16" r="1.2" fill="#475569"/>
+<circle cx="94" cy="16" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="16" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="29" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="33.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="36" r="1.2" fill="#475569"/>
+<circle cx="55" cy="36" r="1.2" fill="#475569"/>
+<circle cx="62" cy="36" r="1.2" fill="#475569"/>
+<circle cx="69" cy="36" r="1.2" fill="#475569"/>
+<circle cx="94" cy="36" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="36" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="49" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="53.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="56" r="1.2" fill="#475569"/>
+<circle cx="55" cy="56" r="1.2" fill="#475569"/>
+<circle cx="62" cy="56" r="1.2" fill="#475569"/>
+<circle cx="69" cy="56" r="1.2" fill="#475569"/>
+<circle cx="94" cy="56" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="56" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="69" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="73.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="76" r="1.2" fill="#475569"/>
+<circle cx="55" cy="76" r="1.2" fill="#475569"/>
+<circle cx="62" cy="76" r="1.2" fill="#475569"/>
+<circle cx="69" cy="76" r="1.2" fill="#475569"/>
+<circle cx="94" cy="76" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="76" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+</g>
+<text x="1138" y="260" text-anchor="middle" class="t-lbl" font-size="12">orion-head-2</text>
+<text x="1138" y="276" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">Follower · :50050</text>
+<rect x="1098.2" y="112.0" width="79.6" height="22" rx="11" fill="#e0f2fe" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1"/>
+<text x="1138.0" y="127.0" text-anchor="middle" class="t-pill" font-size="10" fill="#0071e3">FOLLOWER</text>
+<path d="M 610 198 L 808 186" fill="none" stroke="#b83b28" stroke-width="2.2" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<rect x="621.4" y="160.0" width="173.2" height="21" rx="10.5" fill="#ffffff" stroke="#b83b28" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="708.0" y="174.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#b83b28">AppendEntries (500ms)</text>
+<path d="M 610 228 C 760 282, 920 282, 1074 218" fill="none" stroke="#b83b28" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<rect x="729.4" y="274.0" width="245.2" height="21" rx="10.5" fill="#ffffff" stroke="#b83b28" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="852.0" y="288.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#b83b28">Heartbeat 100ms · Quorum &gt;= 2/3</text>
+<g filter="url(#cardShadow)"><rect x="460" y="326" width="366" height="162" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="460" y="326" width="366" height="4" rx="2" fill="#b45309"/></g>
+<text x="474" y="350" class="t-lbl" font-size="12" fill="#b45309">Leader Election &amp; Term Safety</text>
+<text x="474" y="370" class="t-mono" font-size="10" fill="#374151">Election timer poll: 50ms</text>
+<text x="474" y="387" class="t-mono" font-size="10" fill="#374151">Randomized timeout: 500-1000ms</text>
+<text x="474" y="404" class="t-mono" font-size="10" fill="#374151">RequestVote RPC (500ms deadline)</text>
+<text x="474" y="421" class="t-mono" font-size="10" fill="#374151">Higher term -&gt; become_follower_()</text>
+<g filter="url(#cardShadow)"><rect x="854" y="326" width="384" height="162" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="854" y="326" width="384" height="4" rx="2" fill="#15803d"/></g>
+<text x="868" y="350" class="t-lbl" font-size="12" fill="#15803d">ClusterScheduler::apply_log_entry()</text>
+<text x="868" y="370" class="t-mono" font-size="10" fill="#374151">OrionLogEntry oneof ops applied:</text>
+<text x="868" y="387" class="t-mono" font-size="10" fill="#374151">TaskSubmitted · TaskDispatched</text>
+<text x="868" y="404" class="t-mono" font-size="10" fill="#374151">TaskCompleted · TaskFailed</text>
+<text x="868" y="421" class="t-mono" font-size="10" fill="#374151">TaskCancelled · NodeReg / Evicted</text>
+<rect x="20" y="532" width="1240" height="190" rx="14" fill="#f0f9ff" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1.5"/>
+<text x="34" y="554" class="t-pill" font-size="10.5" fill="#0071e3" letter-spacing="0.06em">3 · LEADER DISCOVERY &amp; TRANSPARENT FOLLOWER REDIRECTION</text>
+<g filter="url(#cardShadow)"><rect x="40" y="570" width="380" height="134" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="40" y="570" width="380" height="4" rx="2" fill="#0071e3"/></g>
+<text x="54" y="594" class="t-lbl" font-size="12" fill="#0071e3">Client Redirects</text>
+<text x="54" y="614" class="t-mono" font-size="10" fill="#374151">WhoIsLeader() -&gt; leader_id + addr</text>
+<text x="54" y="631" class="t-mono" font-size="10" fill="#374151">SubmitTask on follower returns:</text>
+<text x="54" y="648" class="t-mono" font-size="10" fill="#374151">accepted=false + leader_address</text>
+<g filter="url(#cardShadow)"><rect x="450" y="570" width="380" height="134" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="450" y="570" width="380" height="4" rx="2" fill="#15803d"/></g>
+<text x="464" y="594" class="t-lbl" font-size="12" fill="#15803d">Worker Registration &amp; Heartbeat</text>
+<text x="464" y="614" class="t-mono" font-size="10" fill="#374151">RegisterNode &amp; Heartbeat replies</text>
+<text x="464" y="631" class="t-mono" font-size="10" fill="#374151">carry leader_address hint; worker</text>
+<text x="464" y="648" class="t-mono" font-size="10" fill="#374151">recreates gRPC channel on redirect</text>
+<g filter="url(#cardShadow)"><rect x="860" y="570" width="380" height="134" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="860" y="570" width="380" height="4" rx="2" fill="#b83b28"/></g>
+<text x="874" y="594" class="t-lbl" font-size="12" fill="#b83b28">Completion RPC Resilience</text>
+<text x="874" y="614" class="t-mono" font-size="10" fill="#374151">ReportObjectCreated on follower</text>
+<text x="874" y="631" class="t-mono" font-size="10" fill="#374151">returns UNAVAILABLE; worker retries</text>
+<text x="874" y="648" class="t-mono" font-size="10" fill="#374151">up to 10x after re-registration</text>
+<path d="M 380 202 L 478 202" fill="none" stroke="#6d28d9" stroke-width="2.2" marker-end="url(#arrViolet)" stroke-linecap="round"/>
+</svg>

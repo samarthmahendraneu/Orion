@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 740" width="1280" height="740">
+  <defs>
+    <style>
+      .t-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #1d1d1f; }
+      .t-sub   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #6e6e73; }
+      .t-lbl   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1d1d1f; }
+      .t-mono  { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+      .t-pill  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f3f7"/><stop offset="50%" stop-color="#dde1e8"/><stop offset="100%" stop-color="#c3c9d4"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6577"/><stop offset="100%" stop-color="#2e3748"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2438"/><stop offset="100%" stop-color="#0f1422"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fecaca"/><stop offset="55%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fca5a5"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0071e3"/></marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83b28"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/></marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
+  </defs>
+<rect x="0" y="0" width="1280" height="740" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="20" y="16" width="1240" height="64" rx="10" fill="#fbfbfd" stroke="#ebedf2" stroke-width="1"/>
+<rect x="20" y="16" width="5" height="64" rx="2.5" fill="#0071e3"/>
+<text x="40" y="42" class="t-title" font-size="18">Three-Tier Layered Runtime &amp; Pluggable Transport Boundary</text>
+<text x="40" y="64" class="t-sub" font-size="12">Network-agnostic Core Engine (src/core/) -&gt; Local Runtime &amp; Builder -&gt; InProcess vs gRPC Multi-Process Isolation</text>
+<rect x="24" y="96" width="390" height="434" rx="14" fill="#f0f9ff" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="38" y="118" class="t-pill" font-size="10.5" fill="#0071e3" letter-spacing="0.06em">TIER 1 · CORE DATAFLOW ENGINE (SRC/CORE/)</text>
+<g filter="url(#cardShadow)"><rect x="42" y="134" width="354" height="114" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="42" y="134" width="354" height="4" rx="2" fill="#0071e3"/></g>
+<text x="56" y="158" class="t-lbl" font-size="12" fill="#0071e3">orion::Task &amp; ObjectRef</text>
+<text x="56" y="178" class="t-mono" font-size="10" fill="#374151">id, function_name, args[]</text>
+<text x="56" y="195" class="t-mono" font-size="10" fill="#374151">deps: vector&lt;ObjectRef&gt;</text>
+<text x="56" y="212" class="t-mono" font-size="10" fill="#374151">input_map: file -&gt; sha256</text>
+<text x="56" y="229" class="t-mono" font-size="10" fill="#374151">work: fn(args) -&gt; std::any</text>
+<g transform="translate(52,274)" filter="url(#cardShadow)">
+<rect x="17" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="17" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="35" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="35" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="53" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="53" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="71" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="71" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="10" y="10" width="78" height="78" rx="11" fill="url(#rackGrad)" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="21" y="21" width="56" height="56" rx="7" fill="#0f172a" stroke="#0071e3" stroke-width="1.8"/>
+<text x="49" y="53" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="700" fill="#e2e8f0">DAG</text>
+</g>
+<text x="101" y="389" text-anchor="middle" class="t-lbl" font-size="12">Scheduler</text>
+<text x="101" y="405" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">pending -&gt; ready RR</text>
+<g transform="translate(274,278)" filter="url(#cardShadow)">
+<path d="M 0 14 V 70 A 50 13 0 0 0 100 70 V 14 Z" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<ellipse cx="50" cy="14" rx="50" ry="13" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<path d="M 0 33 A 50 12 0 0 0 100 33" fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.3"/>
+<path d="M 0 51 A 50 12 0 0 0 100 51" fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.3"/>
+</g>
+<text x="324" y="377" text-anchor="middle" class="t-lbl" font-size="12">ObjectStore</text>
+<text x="324" y="393" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">put / get_blocking</text>
+<g filter="url(#cardShadow)"><rect x="42" y="424" width="354" height="90" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="42" y="424" width="354" height="4" rx="2" fill="#15803d"/></g>
+<text x="56" y="448" class="t-lbl" font-size="12" fill="#15803d">Worker Pool &amp; GlobalObjectStore Hook</text>
+<text x="56" y="468" class="t-mono" font-size="10" fill="#374151">Background std::thread per Worker</text>
+<text x="56" y="485" class="t-mono" font-size="10" fill="#374151">Resolves deps via get_blocking()</text>
+<text x="56" y="502" class="t-mono" font-size="10" fill="#374151">put() triggers on_put_callback_</text>
+<rect x="462" y="96" width="326" height="434" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="476" y="118" class="t-pill" font-size="10.5" fill="#15803d" letter-spacing="0.06em">TIER 2 · LOCAL &amp; BUILD ENGINE</text>
+<g filter="url(#cardShadow)"><rect x="480" y="134" width="290" height="122" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="480" y="134" width="290" height="4" rx="2" fill="#15803d"/></g>
+<text x="494" y="158" class="t-lbl" font-size="12" fill="#15803d">orion::Runtime (src/local/)</text>
+<text x="494" y="178" class="t-mono" font-size="10" fill="#374151">Owns ObjectStore + N Workers</text>
+<text x="494" y="195" class="t-mono" font-size="10" fill="#374151">Wires store callback -&gt; Scheduler</text>
+<text x="494" y="212" class="t-mono" font-size="10" fill="#374151">submit(task) -&gt; ObjectRef</text>
+<text x="494" y="229" class="t-mono" font-size="10" fill="#374151">wait(ref) / get(ref) / shutdown()</text>
+<g filter="url(#cardShadow)"><rect x="480" y="276" width="290" height="122" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="480" y="276" width="290" height="4" rx="2" fill="#0284c7"/></g>
+<text x="494" y="300" class="t-lbl" font-size="12" fill="#0284c7">Builder&lt;SchedulerType&gt;</text>
+<text x="494" y="320" class="t-mono" font-size="10" fill="#374151">BuildTarget {name, sources, cxx}</text>
+<text x="494" y="337" class="t-mono" font-size="10" fill="#374151">1. Fan-out compile_&lt;src&gt; -&gt; .o</text>
+<text x="494" y="354" class="t-mono" font-size="10" fill="#374151">2. Link task depends on all .o</text>
+<text x="494" y="371" class="t-mono" font-size="10" fill="#374151">Template over Runtime or Cluster</text>
+<g filter="url(#cardShadow)"><rect x="480" y="420" width="290" height="94" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="480" y="420" width="290" height="4" rx="2" fill="#475569"/></g>
+<text x="494" y="444" class="t-lbl" font-size="12" fill="#475569">Thread Context (context.cpp)</text>
+<text x="494" y="464" class="t-mono" font-size="10" fill="#374151">thread_local node_id attribution</text>
+<text x="494" y="481" class="t-mono" font-size="10" fill="#374151">Single API across local &amp; cluster</text>
+<rect x="840" y="96" width="416" height="434" rx="14" fill="#fff7f6" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="854" y="118" class="t-pill" font-size="10.5" fill="#b83b28" letter-spacing="0.06em">TIER 3 · PLUGGABLE NODECLIENT (SRC/DISTRIBUTED/)</text>
+<g filter="url(#cardShadow)"><rect x="860" y="134" width="376" height="86" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="860" y="134" width="376" height="4" rx="2" fill="#b83b28"/></g>
+<text x="874" y="158" class="t-lbl" font-size="12" fill="#b83b28">Abstract NodeClient Interface</text>
+<text x="874" y="178" class="t-mono" font-size="10" fill="#374151">[[nodiscard]] bool submit_task(node_id, Task)</text>
+<text x="874" y="195" class="t-mono" font-size="10" fill="#374151">bool cancel_task(node_id, task_id, reason)</text>
+<g filter="url(#cardShadow)"><rect x="860" y="246" width="376" height="114" rx="11" fill="#ffffff" stroke="#b45309" stroke-opacity="0.55" stroke-width="1.5"/><rect x="860" y="246" width="7" height="114" rx="3.5" fill="#b45309"/><circle cx="1218" cy="264" r="4.5" fill="#22c55e"/><circle cx="1218" cy="264" r="8" fill="#22c55e" fill-opacity="0.22"/></g>
+<text x="878" y="268" class="t-lbl" font-size="12" fill="#b45309">InProcessNodeClient (Testing)</text>
+<text x="878" y="288" class="t-mono" font-size="9.8" fill="#374151">In-process NodeRuntime* map (zero network)</text>
+<text x="878" y="305" class="t-mono" font-size="9.8" fill="#374151">Single-binary cluster simulation &amp; tests</text>
+<text x="878" y="322" class="t-mono" font-size="9.8" fill="#374151">Caveat: std::system() shares OS proc lock</text>
+<rect x="1100.8" y="253.0" width="101.2" height="22" rx="11" fill="#fef3c7" stroke="#b45309" stroke-opacity="0.35" stroke-width="1"/>
+<text x="1151.4" y="268.0" text-anchor="middle" class="t-pill" font-size="10" fill="#b45309">~0.95x LOCK</text>
+<g filter="url(#cardShadow)"><rect x="860" y="386" width="376" height="120" rx="11" fill="#ffffff" stroke="#15803d" stroke-opacity="0.55" stroke-width="1.5"/><rect x="860" y="386" width="7" height="120" rx="3.5" fill="#15803d"/><circle cx="1218" cy="404" r="4.5" fill="#22c55e"/><circle cx="1218" cy="404" r="8" fill="#22c55e" fill-opacity="0.22"/></g>
+<text x="878" y="408" class="t-lbl" font-size="12" fill="#15803d">GrpcNodeClient (Production)</text>
+<text x="878" y="428" class="t-mono" font-size="9.8" fill="#374151">Persistent per-node gRPC channel/stub cache</text>
+<text x="878" y="445" class="t-mono" font-size="9.8" fill="#374151">ExecuteTask (5s) + CancelTask (2s) deadlines</text>
+<text x="878" y="462" class="t-mono" font-size="9.8" fill="#374151">Drops dead stub on transport error for retry</text>
+<rect x="1093.6" y="393.0" width="108.4" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-opacity="0.35" stroke-width="1"/>
+<text x="1147.8" y="408.0" text-anchor="middle" class="t-pill" font-size="10" fill="#15803d">5.6x SCALING</text>
+<rect x="24" y="554" width="1232" height="164" rx="14" fill="#f8fafc" stroke="#475569" stroke-opacity="0.35" stroke-width="1.5"/>
+<text x="38" y="576" class="t-pill" font-size="10.5" fill="#475569" letter-spacing="0.06em">SYSTEMS DESIGN FINDING · PROCESS ISOLATION BENCHMARK (BENCHMARK.MD)</text>
+<g filter="url(#cardShadow)"><rect x="44" y="590" width="380" height="112" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="44" y="590" width="380" height="4" rx="2" fill="#dc2626"/></g>
+<text x="58" y="614" class="t-lbl" font-size="12" fill="#dc2626">In-Process Contention</text>
+<text x="58" y="634" class="t-mono" font-size="10" fill="#374151">Single-process benchmark_test (8 threads)</text>
+<text x="58" y="651" class="t-mono" font-size="10" fill="#374151">Concurrent std::system() hits macOS</text>
+<text x="58" y="668" class="t-mono" font-size="10" fill="#374151">parent-process kernel memory lock -&gt; ~0.95x</text>
+<g filter="url(#cardShadow)"><rect x="450" y="590" width="380" height="112" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="450" y="590" width="380" height="4" rx="2" fill="#0071e3"/></g>
+<text x="464" y="614" class="t-lbl" font-size="12" fill="#0071e3">gRPC Multi-Process Isolation</text>
+<text x="464" y="634" class="t-mono" font-size="10" fill="#374151">Wide DAG (compiler_wide_dag, 4 gRPC nodes)</text>
+<text x="464" y="651" class="t-mono" font-size="10" fill="#374151">6.42s sequential -&gt; 1.63s distributed</text>
+<text x="464" y="668" class="t-mono" font-size="10" fill="#374151">3.94x speedup (74.6% wall-time cut)</text>
+<g filter="url(#cardShadow)"><rect x="856" y="590" width="380" height="112" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="856" y="590" width="380" height="4" rx="2" fill="#15803d"/></g>
+<text x="870" y="614" class="t-lbl" font-size="12" fill="#15803d">Real-World Redis 7.x Build</text>
+<text x="870" y="634" class="t-mono" font-size="10" fill="#374151">Redis 7.x Core (114 tasks, 6 K8s nodes)</text>
+<text x="870" y="651" class="t-mono" font-size="10" fill="#374151">10.74s (1-node) -&gt; 1.92s (6-node)</text>
+<text x="870" y="668" class="t-mono" font-size="10" fill="#374151">5.6x speedup · 93% parallel efficiency</text>
+<path d="M 152 322 L 266 322" fill="none" stroke="#b45309" stroke-width="2.2" marker-start="url(#arrAmber)" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<rect x="176.4" y="292.0" width="65.2" height="21" rx="10.5" fill="#ffffff" stroke="#b45309" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="209.0" y="306.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#b45309">on_put</text>
+<path d="M 416 196 L 474 196" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+<path d="M 790 176 L 854 176" fill="none" stroke="#b83b28" stroke-width="2.2" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<path d="M 1048 222 L 1048 242" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<path d="M 1048 362 L 1048 382" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+</svg>

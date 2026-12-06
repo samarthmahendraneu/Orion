@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 740" width="1280" height="740">
+  <defs>
+    <style>
+      .t-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #1d1d1f; }
+      .t-sub   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #6e6e73; }
+      .t-lbl   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1d1d1f; }
+      .t-mono  { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+      .t-pill  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f3f7"/><stop offset="50%" stop-color="#dde1e8"/><stop offset="100%" stop-color="#c3c9d4"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6577"/><stop offset="100%" stop-color="#2e3748"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2438"/><stop offset="100%" stop-color="#0f1422"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fecaca"/><stop offset="55%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fca5a5"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0071e3"/></marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83b28"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/></marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
+  </defs>
+<rect x="0" y="0" width="1280" height="740" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="20" y="16" width="1240" height="64" rx="10" fill="#fbfbfd" stroke="#ebedf2" stroke-width="1"/>
+<rect x="20" y="16" width="5" height="64" rx="2.5" fill="#b83b28"/>
+<text x="40" y="42" class="t-title" font-size="18">Orion — End-to-End Distributed Build &amp; Task Execution Architecture</text>
+<text x="40" y="64" class="t-sub" font-size="12">C++23 Dataflow Engine · 3-Replica Raft Control Plane · Merkle Action Cache &amp; Streaming CAS · Sandboxed Worker Fleet</text>
+<rect x="20" y="96" width="224" height="424" rx="14" fill="#f0f9ff" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="34" y="118" class="t-pill" font-size="10.5" fill="#0071e3" letter-spacing="0.06em">CLIENT · ORION_CLIENT</text>
+<rect x="336" y="96" width="514" height="424" rx="14" fill="#fff7f6" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="350" y="118" class="t-pill" font-size="10.5" fill="#b83b28" letter-spacing="0.06em">HA CONTROL PLANE · ./HEAD :50050 (GRPC)</text>
+<rect x="942" y="96" width="318" height="424" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="956" y="118" class="t-pill" font-size="10.5" fill="#15803d" letter-spacing="0.06em">WORKER FLEET · ./NODE :6001</text>
+<rect x="20" y="544" width="1240" height="178" rx="14" fill="#faf5ff" stroke="#6d28d9" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="34" y="566" class="t-pill" font-size="10.5" fill="#6d28d9" letter-spacing="0.06em">OBSERVABILITY &amp; INTROSPECTION PLANE · HTTP :9090 &amp; OTLP :4318</text>
+<g transform="translate(60,152)" filter="url(#cardShadow)">
+<rect x="12" y="0" width="120" height="74" rx="8" fill="url(#aluGrad)" stroke="#8e96a4" stroke-width="1.5"/>
+<rect x="18" y="6" width="108" height="62" rx="4" fill="url(#screenGrad)"/>
+<rect x="62" y="6" width="20" height="4" rx="2" fill="#0b0d14"/>
+<rect x="24" y="15" width="24" height="46" rx="3" fill="#ffffff" fill-opacity="0.12"/>
+<rect x="54" y="15" width="66" height="18" rx="3" fill="#0071e3" fill-opacity="0.38"/>
+<rect x="54" y="37" width="30" height="24" rx="3" fill="#ffffff" fill-opacity="0.10"/>
+<rect x="90" y="37" width="30" height="24" rx="3" fill="#ffffff" fill-opacity="0.10"/>
+<polygon points="10,75 134,75 148,95 -4,95" fill="url(#aluGrad)" stroke="#8e96a4" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="20,78 124,78 130,86 14,86" fill="#2d3340"/>
+<rect x="57" y="88" width="30" height="5" rx="1.5" fill="#aeb6c4"/>
+</g>
+<text x="132" y="266" text-anchor="middle" class="t-lbl" font-size="12">orion_client CLI</text>
+<text x="132" y="282" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">Makefile -&gt; DAGNode</text>
+<rect x="90.0" y="126.0" width="115.6" height="22" rx="11" fill="#e0f2fe" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1"/>
+<text x="147.8" y="141.0" text-anchor="middle" class="t-pill" font-size="10" fill="#0071e3">GLOBAL UPLIFT</text>
+<g filter="url(#cardShadow)"><rect x="34" y="312" width="196" height="192" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="34" y="312" width="196" height="4" rx="2" fill="#0071e3"/></g>
+<text x="48" y="336" class="t-lbl" font-size="12" fill="#0071e3">Build Orchestration</text>
+<text x="48" y="356" class="t-mono" font-size="10" fill="#374151">1. Parse Makefile DAG</text>
+<text x="48" y="373" class="t-mono" font-size="10" fill="#374151">2. SHA-256 leaf sources</text>
+<text x="48" y="390" class="t-mono" font-size="10" fill="#374151">3. Upload .c/.h/.cpp/.hpp</text>
+<text x="48" y="407" class="t-mono" font-size="10" fill="#374151">4. SubmitTask (gRPC)</text>
+<text x="48" y="424" class="t-mono" font-size="10" fill="#374151">5. Poll GetTaskStatus</text>
+<text x="48" y="441" class="t-mono" font-size="10" fill="#374151">6. Fetch final binary</text>
+<g transform="translate(358,162)" filter="url(#cardShadow)">
+<polygon points="10,-8 118,-8 110,0 0,0" fill="#64748b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110,0 118,-8 118,88 110,96" fill="#1e293b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="0" y="0" width="110" height="96" rx="7" fill="url(#rackGrad)" stroke="#334155" stroke-width="1.5"/>
+<rect x="10" y="9" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="13.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="16" r="1.2" fill="#475569"/>
+<circle cx="55" cy="16" r="1.2" fill="#475569"/>
+<circle cx="62" cy="16" r="1.2" fill="#475569"/>
+<circle cx="69" cy="16" r="1.2" fill="#475569"/>
+<circle cx="94" cy="16" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="16" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="29" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="33.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="36" r="1.2" fill="#475569"/>
+<circle cx="55" cy="36" r="1.2" fill="#475569"/>
+<circle cx="62" cy="36" r="1.2" fill="#475569"/>
+<circle cx="69" cy="36" r="1.2" fill="#475569"/>
+<circle cx="94" cy="36" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="36" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="49" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="53.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="56" r="1.2" fill="#475569"/>
+<circle cx="55" cy="56" r="1.2" fill="#475569"/>
+<circle cx="62" cy="56" r="1.2" fill="#475569"/>
+<circle cx="69" cy="56" r="1.2" fill="#475569"/>
+<circle cx="94" cy="56" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="56" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="69" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="73.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="76" r="1.2" fill="#475569"/>
+<circle cx="55" cy="76" r="1.2" fill="#475569"/>
+<circle cx="62" cy="76" r="1.2" fill="#475569"/>
+<circle cx="69" cy="76" r="1.2" fill="#475569"/>
+<circle cx="94" cy="76" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="76" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+</g>
+<text x="414" y="276" text-anchor="middle" class="t-lbl" font-size="12">head-0 (Leader)</text>
+<text x="414" y="292" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">Raft + ClusterHead</text>
+<rect x="363.4" y="128.0" width="101.2" height="22" rx="11" fill="#fee2e2" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1"/>
+<text x="414.0" y="143.0" text-anchor="middle" class="t-pill" font-size="10" fill="#b83b28">RAFT QUORUM</text>
+<g filter="url(#cardShadow)"><rect x="494" y="152" width="194" height="146" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="494" y="152" width="194" height="4" rx="2" fill="#b83b28"/></g>
+<text x="508" y="176" class="t-lbl" font-size="12" fill="#b83b28">RaftConsensus</text>
+<text x="508" y="196" class="t-mono" font-size="10" fill="#374151">3-Replica StatefulSet</text>
+<text x="508" y="213" class="t-mono" font-size="10" fill="#374151">Batch: 128 / 10ms wait</text>
+<text x="508" y="230" class="t-mono" font-size="10" fill="#374151">AppendEntries (500ms)</text>
+<text x="508" y="247" class="t-mono" font-size="10" fill="#374151">Election: 500-1000ms</text>
+<text x="508" y="264" class="t-mono" font-size="10" fill="#374151">WhoIsLeader redirect</text>
+<g transform="translate(716,166)" filter="url(#cardShadow)">
+<path d="M 0 14 V 70 A 50 13 0 0 0 100 70 V 14 Z" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<ellipse cx="50" cy="14" rx="50" ry="13" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<path d="M 0 33 A 50 12 0 0 0 100 33" fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.3"/>
+<path d="M 0 51 A 50 12 0 0 0 100 51" fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.3"/>
+</g>
+<text x="766" y="265" text-anchor="middle" class="t-lbl" font-size="12">CasStore + Cache</text>
+<text x="766" y="281" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">./storage/cas</text>
+<rect x="715.4" y="138.0" width="101.2" height="22" rx="11" fill="#fef3c7" stroke="#b45309" stroke-opacity="0.35" stroke-width="1"/>
+<text x="766.0" y="153.0" text-anchor="middle" class="t-pill" font-size="10" fill="#b45309">64KB STREAM</text>
+<g filter="url(#cardShadow)"><rect x="354" y="316" width="248" height="188" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="354" y="316" width="248" height="4" rx="2" fill="#0071e3"/></g>
+<text x="368" y="340" class="t-lbl" font-size="12" fill="#0071e3">ClusterScheduler</text>
+<text x="368" y="360" class="t-mono" font-size="10" fill="#374151">Plan-then-Dispatch (std::async)</text>
+<text x="368" y="377" class="t-mono" font-size="10" fill="#374151">LatencyTracker: 2x med &gt;= 1s</text>
+<text x="368" y="394" class="t-mono" font-size="10" fill="#374151">Speculative clone + CancelTask</text>
+<text x="368" y="411" class="t-mono" font-size="10" fill="#374151">SHA-256 canonical verification</text>
+<text x="368" y="428" class="t-mono" font-size="10" fill="#374151">Retry: 3x jitter exp backoff</text>
+<text x="368" y="445" class="t-mono" font-size="10" fill="#374151">DLQ + 120s hard/dep timeouts</text>
+<g filter="url(#cardShadow)"><rect x="618" y="316" width="216" height="188" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="618" y="316" width="216" height="4" rx="2" fill="#b45309"/></g>
+<text x="632" y="340" class="t-lbl" font-size="12" fill="#b45309">Registry &amp; CAS Services</text>
+<text x="632" y="360" class="t-mono" font-size="10" fill="#374151">NodeRegistry: O(1) Round-Robin</text>
+<text x="632" y="377" class="t-mono" font-size="10" fill="#374151">Heartbeat TTL: 10s -&gt; evict</text>
+<text x="632" y="394" class="t-mono" font-size="10" fill="#374151">ActionCache: orion/v7 SHA-256</text>
+<text x="632" y="411" class="t-mono" font-size="10" fill="#374151">CasService: Fetch / UploadBlob</text>
+<text x="632" y="428" class="t-mono" font-size="10" fill="#374151">CAS sweep: 10s TTL/LRU/GC</text>
+<text x="632" y="445" class="t-mono" font-size="10" fill="#374151">--standalone Raft bypass mode</text>
+<g filter="url(#cardShadow)"><rect x="958" y="134" width="286" height="114" rx="11" fill="#ffffff" stroke="#15803d" stroke-opacity="0.55" stroke-width="1.5"/><rect x="958" y="134" width="7" height="114" rx="3.5" fill="#15803d"/><circle cx="1226" cy="152" r="4.5" fill="#22c55e"/><circle cx="1226" cy="152" r="8" fill="#22c55e" fill-opacity="0.22"/></g>
+<text x="976" y="156" class="t-lbl" font-size="12" fill="#15803d">node-1 · :6001 (Worker)</text>
+<text x="976" y="176" class="t-mono" font-size="9.8" fill="#374151">WorkerPool -&gt; sandboxes/node-1/w0</text>
+<text x="976" y="193" class="t-mono" font-size="9.8" fill="#374151">Fetch input_map -&gt; shell_execute</text>
+<text x="976" y="210" class="t-mono" font-size="9.8" fill="#374151">Upload artifact -&gt; ReportObject</text>
+<g filter="url(#cardShadow)"><rect x="958" y="264" width="286" height="114" rx="11" fill="#ffffff" stroke="#0071e3" stroke-opacity="0.55" stroke-width="1.5"/><rect x="958" y="264" width="7" height="114" rx="3.5" fill="#0071e3"/><circle cx="1226" cy="282" r="4.5" fill="#22c55e"/><circle cx="1226" cy="282" r="8" fill="#22c55e" fill-opacity="0.22"/></g>
+<text x="976" y="286" class="t-lbl" font-size="12" fill="#0071e3">node-2 · :6001 (Speculative)</text>
+<text x="976" y="306" class="t-mono" font-size="9.8" fill="#374151">Clean sandbox wipe per task</text>
+<text x="976" y="323" class="t-mono" font-size="9.8" fill="#374151">FunctionRegistry: shell/add/id</text>
+<text x="976" y="340" class="t-mono" font-size="9.8" fill="#374151">CancelTask abort + Heartbeat 2s</text>
+<g filter="url(#cardShadow)"><rect x="958" y="394" width="286" height="114" rx="11" fill="#ffffff" stroke="#15803d" stroke-opacity="0.55" stroke-width="1.5"/><rect x="958" y="394" width="7" height="114" rx="3.5" fill="#15803d"/><circle cx="1226" cy="412" r="4.5" fill="#22c55e"/><circle cx="1226" cy="412" r="8" fill="#22c55e" fill-opacity="0.22"/></g>
+<text x="976" y="416" class="t-lbl" font-size="12" fill="#15803d">node-3 · :6001 (Failover)</text>
+<text x="976" y="436" class="t-mono" font-size="9.8" fill="#374151">Auto-follows leader_address</text>
+<text x="976" y="453" class="t-mono" font-size="9.8" fill="#374151">Sentinel: __ORION_TASK_FAILED__</text>
+<text x="976" y="470" class="t-mono" font-size="9.8" fill="#374151">10x ReportObjectCreated retries</text>
+<g filter="url(#cardShadow)"><rect x="38" y="580" width="280" height="126" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="38" y="580" width="280" height="4" rx="2" fill="#6d28d9"/></g>
+<text x="52" y="604" class="t-lbl" font-size="12" fill="#6d28d9">HttpServer (:9090, BSD)</text>
+<text x="52" y="624" class="t-mono" font-size="10" fill="#374151">GET /metrics (Prometheus)</text>
+<text x="52" y="641" class="t-mono" font-size="10" fill="#374151">GET /cluster (JSON state)</text>
+<text x="52" y="658" class="t-mono" font-size="10" fill="#374151">GET /healthz (200 OK)</text>
+<text x="52" y="675" class="t-mono" font-size="10" fill="#374151">16 lock-free atomic counters</text>
+<g filter="url(#cardShadow)"><rect x="344" y="580" width="284" height="126" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="344" y="580" width="284" height="4" rx="2" fill="#0071e3"/></g>
+<text x="358" y="604" class="t-lbl" font-size="12" fill="#0071e3">Tracer &amp; JSON Logger</text>
+<text x="358" y="624" class="t-mono" font-size="10" fill="#374151">128-bit tr-* / 64-bit sp-*</text>
+<text x="358" y="641" class="t-mono" font-size="10" fill="#374151">Protobuf TraceContext flow</text>
+<text x="358" y="658" class="t-mono" font-size="10" fill="#374151">Thread-local trace_id logs</text>
+<text x="358" y="675" class="t-mono" font-size="10" fill="#374151">OtlpExporter: 10-span batch</text>
+<g filter="url(#cardShadow)"><rect x="654" y="580" width="284" height="126" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="654" y="580" width="284" height="4" rx="2" fill="#b45309"/></g>
+<text x="668" y="604" class="t-lbl" font-size="12" fill="#b45309">OTel Collector (:4318)</text>
+<text x="668" y="624" class="t-mono" font-size="10" fill="#374151">POST /v1/traces &amp; /v1/metrics</text>
+<text x="668" y="641" class="t-mono" font-size="10" fill="#374151">Prometheus scrape on :8889</text>
+<text x="668" y="658" class="t-mono" font-size="10" fill="#374151">Tempo OTLP gRPC on :4317</text>
+<text x="668" y="675" class="t-mono" font-size="10" fill="#374151">Loki OTLP HTTP on :3100</text>
+<g filter="url(#cardShadow)"><rect x="964" y="580" width="278" height="126" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="964" y="580" width="278" height="4" rx="2" fill="#15803d"/></g>
+<text x="978" y="604" class="t-lbl" font-size="12" fill="#15803d">Grafana Dashboard (:3000)</text>
+<text x="978" y="624" class="t-mono" font-size="10" fill="#374151">Orion Cluster Dashboard (v2)</text>
+<text x="978" y="641" class="t-mono" font-size="10" fill="#374151">Prom + Loki + Tempo sources</text>
+<text x="978" y="658" class="t-mono" font-size="10" fill="#374151">Submitted vs Completed rate</text>
+<text x="978" y="675" class="t-mono" font-size="10" fill="#374151">Cache ratio &amp; online nodes</text>
+<path d="M 238 192 L 348 192" fill="none" stroke="#0071e3" stroke-width="2.2" marker-end="url(#arrBlue)" stroke-linecap="round"/>
+<rect x="243.0" y="164.0" width="94.0" height="21" rx="10.5" fill="#ffffff" stroke="#0071e3" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="290.0" y="178.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#0071e3">SubmitTask</text>
+<path d="M 238 242 L 348 242" fill="none" stroke="#b45309" stroke-width="2.2" marker-start="url(#arrAmber)" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<rect x="250.2" y="248.0" width="79.6" height="21" rx="10.5" fill="#ffffff" stroke="#b45309" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="290.0" y="262.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#b45309">CAS 64KB</text>
+<path d="M 848 188 L 950 188" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+<rect x="845.4" y="160.0" width="101.2" height="21" rx="10.5" fill="#ffffff" stroke="#15803d" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="896.0" y="174.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#15803d">ExecuteTask</text>
+<path d="M 950 318 L 848 318" fill="none" stroke="#b45309" stroke-width="2.2" marker-start="url(#arrAmber)" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<rect x="852.6" y="290.0" width="86.8" height="21" rx="10.5" fill="#ffffff" stroke="#b45309" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="896.0" y="304.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#b45309">Fetch/Put</text>
+<path d="M 950 448 L 848 448" fill="none" stroke="#b83b28" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<rect x="852.6" y="420.0" width="86.8" height="21" rx="10.5" fill="#ffffff" stroke="#b83b28" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="896.0" y="434.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#b83b28">Report/HB</text>
+<path d="M 480 510 L 480 572" fill="none" stroke="#6d28d9" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrViolet)" stroke-linecap="round"/>
+<rect x="501.0" y="522.0" width="94.0" height="21" rx="10.5" fill="#ffffff" stroke="#6d28d9" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="548.0" y="536.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#6d28d9">OTLP :4318</text>
+<path d="M 628 644 L 650 644" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<path d="M 938 644 L 960 644" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+</svg>

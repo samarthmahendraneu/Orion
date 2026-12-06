@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 740" width="1280" height="740">
+  <defs>
+    <style>
+      .t-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #1d1d1f; }
+      .t-sub   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #6e6e73; }
+      .t-lbl   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1d1d1f; }
+      .t-mono  { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+      .t-pill  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f3f7"/><stop offset="50%" stop-color="#dde1e8"/><stop offset="100%" stop-color="#c3c9d4"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6577"/><stop offset="100%" stop-color="#2e3748"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2438"/><stop offset="100%" stop-color="#0f1422"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fecaca"/><stop offset="55%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fca5a5"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0071e3"/></marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83b28"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/></marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
+  </defs>
+<rect x="0" y="0" width="1280" height="740" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="20" y="16" width="1240" height="64" rx="10" fill="#fbfbfd" stroke="#ebedf2" stroke-width="1"/>
+<rect x="20" y="16" width="5" height="64" rx="2.5" fill="#b45309"/>
+<text x="40" y="42" class="t-title" font-size="18">Merkle Action Cache, Global Context Uplift &amp; Streaming CAS</text>
+<text x="40" y="64" class="t-sub" font-size="12">Deterministic SHA-256 Action Fingerprinting (orion/v7) · 64 KB gRPC Blob Streaming · 3-Pass TTL / LRU / Blob GC</text>
+<rect x="20" y="96" width="266" height="392" rx="14" fill="#f0f9ff" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="34" y="118" class="t-pill" font-size="10.5" fill="#0071e3" letter-spacing="0.06em">1 · GLOBAL CONTEXT UPLIFT</text>
+<g transform="translate(76,148)" filter="url(#cardShadow)">
+<rect x="12" y="0" width="120" height="74" rx="8" fill="url(#aluGrad)" stroke="#8e96a4" stroke-width="1.5"/>
+<rect x="18" y="6" width="108" height="62" rx="4" fill="url(#screenGrad)"/>
+<rect x="62" y="6" width="20" height="4" rx="2" fill="#0b0d14"/>
+<rect x="24" y="15" width="24" height="46" rx="3" fill="#ffffff" fill-opacity="0.12"/>
+<rect x="54" y="15" width="66" height="18" rx="3" fill="#0071e3" fill-opacity="0.38"/>
+<rect x="54" y="37" width="30" height="24" rx="3" fill="#ffffff" fill-opacity="0.10"/>
+<rect x="90" y="37" width="30" height="24" rx="3" fill="#ffffff" fill-opacity="0.10"/>
+<polygon points="10,75 134,75 148,95 -4,95" fill="url(#aluGrad)" stroke="#8e96a4" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="20,78 124,78 130,86 14,86" fill="#2d3340"/>
+<rect x="57" y="88" width="30" height="5" rx="1.5" fill="#aeb6c4"/>
+</g>
+<text x="148" y="262" text-anchor="middle" class="t-lbl" font-size="12">orion_client</text>
+<text x="148" y="278" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">Recursive dir scan</text>
+<g filter="url(#cardShadow)"><rect x="36" y="298" width="234" height="172" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="36" y="298" width="234" height="4" rx="2" fill="#0071e3"/></g>
+<text x="50" y="322" class="t-lbl" font-size="12" fill="#0071e3">CasClient::upload_blob</text>
+<text x="50" y="342" class="t-mono" font-size="10" fill="#374151">Scans project source tree</text>
+<text x="50" y="359" class="t-mono" font-size="10" fill="#374151">Uploads .c .h .cpp .hpp .o .a</text>
+<text x="50" y="376" class="t-mono" font-size="10" fill="#374151">64 KB streaming BlobChunk</text>
+<text x="50" y="393" class="t-mono" font-size="10" fill="#374151">Builds input_map[file]=sha256</text>
+<text x="50" y="410" class="t-mono" font-size="10" fill="#374151">Prevents missing-header errs</text>
+<rect x="336" y="96" width="446" height="392" rx="14" fill="#fffbeb" stroke="#b45309" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="350" y="118" class="t-pill" font-size="10.5" fill="#b45309" letter-spacing="0.06em">2 · MERKLE ACTION HASH &amp; CACHE LOOKUP</text>
+<g filter="url(#cardShadow)"><rect x="356" y="134" width="406" height="108" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="356" y="134" width="406" height="4" rx="2" fill="#b45309"/></g>
+<text x="370" y="158" class="t-lbl" font-size="12" fill="#b45309">ActionCache::compute_action_hash</text>
+<text x="370" y="178" class="t-mono" font-size="10" fill="#374151">SHA-256( &quot;orion/v7&quot; | function_name |</text>
+<text x="370" y="195" class="t-mono" font-size="10" fill="#374151">         args[] | sorted(dep::hash) |</text>
+<text x="370" y="212" class="t-mono" font-size="10" fill="#374151">         platform=&quot;darwin-arm64&quot; )</text>
+<g filter="url(#cardShadow)"><rect x="356" y="266" width="406" height="102" rx="11" fill="#ffffff" stroke="#15803d" stroke-opacity="0.55" stroke-width="1.5"/><rect x="356" y="266" width="7" height="102" rx="3.5" fill="#15803d"/><circle cx="744" cy="284" r="4.5" fill="#22c55e"/><circle cx="744" cy="284" r="8" fill="#22c55e" fill-opacity="0.22"/></g>
+<text x="374" y="288" class="t-lbl" font-size="12" fill="#15803d">CACHE HIT · Instant Short-Circuit</text>
+<text x="374" y="308" class="t-mono" font-size="9.8" fill="#374151">cas_.lookup_action(action_hash)</text>
+<text x="374" y="325" class="t-mono" font-size="9.8" fill="#374151">Refreshes LRU last_write_time</text>
+<text x="374" y="342" class="t-mono" font-size="9.8" fill="#374151">Skips Raft + Worker execution!</text>
+<text x="374" y="359" class="t-mono" font-size="9.8" fill="#374151">Returns output_hash in TaskReply</text>
+<rect x="648.4" y="273.0" width="79.6" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-opacity="0.35" stroke-width="1"/>
+<text x="688.2" y="288.0" text-anchor="middle" class="t-pill" font-size="10" fill="#15803d">0ms EXEC</text>
+<g filter="url(#cardShadow)"><rect x="356" y="386" width="406" height="86" rx="11" fill="#ffffff" stroke="#b83b28" stroke-opacity="0.55" stroke-width="1.5"/><rect x="356" y="386" width="7" height="86" rx="3.5" fill="#b83b28"/><circle cx="744" cy="404" r="4.5" fill="#22c55e"/><circle cx="744" cy="404" r="8" fill="#22c55e" fill-opacity="0.22"/></g>
+<text x="374" y="408" class="t-lbl" font-size="12" fill="#b83b28">CACHE MISS · Scheduled Build Path</text>
+<text x="374" y="428" class="t-mono" font-size="9.8" fill="#374151">Replicates TaskSubmitted via Raft</text>
+<text x="374" y="445" class="t-mono" font-size="9.8" fill="#374151">Records task_to_action_[task_id]</text>
+<text x="374" y="462" class="t-mono" font-size="9.8" fill="#374151">Dispatches to sandboxed worker</text>
+<rect x="846" y="96" width="414" height="392" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="860" y="118" class="t-pill" font-size="10.5" fill="#15803d" letter-spacing="0.06em">3 · SANDBOXED EXECUTION &amp; CAS LINK</text>
+<g filter="url(#cardShadow)"><rect x="866" y="134" width="374" height="180" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="866" y="134" width="374" height="4" rx="2" fill="#15803d"/></g>
+<text x="880" y="158" class="t-lbl" font-size="12" fill="#15803d">NodeServiceImpl::ExecuteTask</text>
+<text x="880" y="178" class="t-mono" font-size="10" fill="#374151">1. Wipe storage/sandboxes/&lt;node&gt;/worker-0</text>
+<text x="880" y="195" class="t-mono" font-size="10" fill="#374151">2. Fetch all input_map blobs (64 KB stream)</text>
+<text x="880" y="212" class="t-mono" font-size="10" fill="#374151">3. Invoke shell_execute in sandbox_dir</text>
+<text x="880" y="229" class="t-mono" font-size="10" fill="#374151">4. Detect output (-o &lt;file&gt;) &amp; upload_blob</text>
+<text x="880" y="246" class="t-mono" font-size="10" fill="#374151">5. ReportObjectCreated(task_id, sha256)</text>
+<text x="880" y="263" class="t-mono" font-size="10" fill="#374151">6. Head runs cas_.link_action(act, out)</text>
+<g transform="translate(996,336)" filter="url(#cardShadow)">
+<path d="M 0 14 V 70 A 50 13 0 0 0 100 70 V 14 Z" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<ellipse cx="50" cy="14" rx="50" ry="13" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<path d="M 0 33 A 50 12 0 0 0 100 33" fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.3"/>
+<path d="M 0 51 A 50 12 0 0 0 100 51" fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.3"/>
+</g>
+<text x="1046" y="435" text-anchor="middle" class="t-lbl" font-size="12">CasServiceImpl</text>
+<text x="1046" y="451" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">FetchBlob / UploadBlob</text>
+<rect x="20" y="512" width="1240" height="210" rx="14" fill="#f8fafc" stroke="#475569" stroke-opacity="0.35" stroke-width="1.5"/>
+<text x="34" y="534" class="t-pill" font-size="10.5" fill="#475569" letter-spacing="0.06em">4 · ON-DISK CASSTORE LAYOUT (./STORAGE/CAS) &amp; 3-PASS BACKGROUND SWEEP (EVERY 10S)</text>
+<g filter="url(#cardShadow)"><rect x="40" y="550" width="324" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="40" y="550" width="324" height="4" rx="2" fill="#b45309"/></g>
+<text x="54" y="574" class="t-lbl" font-size="12" fill="#b45309">2-Level Content-Addressed Tree</text>
+<text x="54" y="594" class="t-mono" font-size="10" fill="#374151">./storage/cas/blob/&lt;2-hex&gt;/&lt;sha256&gt;</text>
+<text x="54" y="611" class="t-mono" font-size="10" fill="#374151">./storage/cas/actions/&lt;action_hash&gt;</text>
+<text x="54" y="628" class="t-mono" font-size="10" fill="#374151">2-level fanout prevents dir contention</text>
+<text x="54" y="645" class="t-mono" font-size="10" fill="#374151">SHA-256 verified on every UploadBlob</text>
+<g filter="url(#cardShadow)"><rect x="388" y="550" width="272" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="388" y="550" width="272" height="4" rx="2" fill="#0071e3"/></g>
+<text x="402" y="574" class="t-lbl" font-size="12" fill="#0071e3">Sweep Pass 1 · TTL Expiry</text>
+<text x="402" y="594" class="t-mono" font-size="10" fill="#374151">Scan actions/ entries</text>
+<text x="402" y="611" class="t-mono" font-size="10" fill="#374151">Compute age = now - mtime</text>
+<text x="402" y="628" class="t-mono" font-size="10" fill="#374151">Evict if age &gt;= ttl</text>
+<text x="402" y="645" class="t-mono" font-size="10" fill="#374151">(head: 120s, default: 24h)</text>
+<g filter="url(#cardShadow)"><rect x="682" y="550" width="272" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="682" y="550" width="272" height="4" rx="2" fill="#6d28d9"/></g>
+<text x="696" y="574" class="t-lbl" font-size="12" fill="#6d28d9">Sweep Pass 2 · LRU Cap</text>
+<text x="696" y="594" class="t-mono" font-size="10" fill="#374151">Sort remaining by mtime</text>
+<text x="696" y="611" class="t-mono" font-size="10" fill="#374151">Lookup refreshes mtime</text>
+<text x="696" y="628" class="t-mono" font-size="10" fill="#374151">Evict oldest above max_entries</text>
+<text x="696" y="645" class="t-mono" font-size="10" fill="#374151">(head: 200, default: 5000)</text>
+<g filter="url(#cardShadow)"><rect x="976" y="550" width="266" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="976" y="550" width="266" height="4" rx="2" fill="#b83b28"/></g>
+<text x="990" y="574" class="t-lbl" font-size="12" fill="#b83b28">Sweep Pass 3 · Blob GC</text>
+<text x="990" y="594" class="t-mono" font-size="10" fill="#374151">Collect all referenced hashes</text>
+<text x="990" y="611" class="t-mono" font-size="10" fill="#374151">Walk 2-level blob/&lt;xx&gt;/ dirs</text>
+<text x="990" y="628" class="t-mono" font-size="10" fill="#374151">Delete unreferenced blobs</text>
+<text x="990" y="645" class="t-mono" font-size="10" fill="#374151">Grace window: age &gt;= 1 hour</text>
+<path d="M 286 190 L 348 190" fill="none" stroke="#0071e3" stroke-width="2.2" marker-end="url(#arrBlue)" stroke-linecap="round"/>
+<path d="M 768 426 L 856 240" fill="none" stroke="#b83b28" stroke-width="2.2" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<rect x="774.2" y="298.0" width="79.6" height="21" rx="10.5" fill="#ffffff" stroke="#b83b28" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="814.0" y="312.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#b83b28">Dispatch</text>
+<path d="M 1046 318 L 1046 334" fill="none" stroke="#b45309" stroke-width="2.2" marker-start="url(#arrAmber)" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<path d="M 660 626 L 680 626" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#arrSlate)" stroke-linecap="round"/>
+<path d="M 954 626 L 974 626" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#arrSlate)" stroke-linecap="round"/>
+</svg>

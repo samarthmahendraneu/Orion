@@ -1,416 +1,196 @@
+<div align="center">
+
 # Orion
 
-A multi-threaded, dependency-aware task execution framework in C++23 — designed to scale from a single-machine runtime to a distributed cluster of worker nodes.
+**A C++23 distributed dataflow task and build engine with Raft-replicated control, Merkle action caching, streaming CAS, and adaptive speculative execution.**
 
-## Overview
+[![C++23](https://img.shields.io/badge/C%2B%2B23-Clang%20%7C%20GCC-B83B28?style=flat-square)](Makefile)
+[![Transport](https://img.shields.io/badge/RPC-gRPC%20%2B%20Protobuf-0071E3?style=flat-square)](src/distributed/proto/orion.proto)
+[![Consensus](https://img.shields.io/badge/Control%20Plane-3--Replica%20Raft-1E7F43?style=flat-square)](src/distributed/cluster/raft_consensus.h)
+[![Storage](https://img.shields.io/badge/Cache-Merkle%20Action%20%2B%20CAS-C87D1B?style=flat-square)](src/distributed/cluster/cas_store.h)
+[![Observability](https://img.shields.io/badge/Deploy-K8s%20%2B%20OTLP%20%2B%20Prom-6D3AC7?style=flat-square)](k8s/observability-stack.yaml)
 
-Orion models computation as a **dataflow graph**: tasks declare their inputs as `ObjectRef` dependencies, and the scheduler dispatches them to workers only when all dependencies are satisfied. The framework is layered into three tiers:
+<br />
 
-| Tier | What it does |
-|---|---|
-| **Core** | Tasks, workers, scheduler, object store — the high-performance engine |
-| **Local** | `Runtime` — a clean façade over the core for single-process use |
-| **Distributed** | `NodeRuntime`, `ClusterScheduler`, `NodeRegistry`, `NodeClient` — gRPC-based cluster orchestration |
-| **V2 Engine** | **Raft Replication**, **Merkle Action Cache**, **Distributed CAS** |
-| **Hardened** | **Speculative Execution** (Straggler Mitigation) & **SHA-256 Integrity Verification** |
-| **Real-World** | **Redis Compilation Scaling** (5.6x speedup on 6 nodes) & **Global Context Uplift** |
+<img src="docs/assets/hero.jpg" alt="Isometric hardware diorama of Orion: client workstation, 3-replica Raft consensus head triad, glass content-addressed storage vault, and four sandboxed worker compute blades" width="880" />
 
----
+*Isometric architecture of Orion: client Makefile DAG uplift, 3-replica Raft control plane + glass CAS vault, and isolated worker compute blades.*
 
-## Architecture
-
-### Core Layer (`src/core/`)
-
-<img width="1512" height="1314" alt="image" src="https://github.com/user-attachments/assets/cbbf2a5f-81b9-4fb3-bd69-4b6181a546b5" />
-
-https://excalidraw.com/#json=vnPHTMiI-ZkdczEkcpeKh,bthOxQcgldqqnRsoox0SSg
-
-
-## Project Structure
-
-```
-Orion/
-├── src/
-│   ├── main.cpp                          # Entry point / integration demo
-│   ├── core/
-│   │   ├── task.h                        # Task struct
-│   │   ├── object_ref.h                  # ObjectRef / ObjectId
-│   │   ├── object_store.{h,cpp}          # Thread-safe result store
-│   │   ├── worker.{h,cpp}                # Background-thread executor
-│   │   └── scheduler.{h,cpp}             # Local dataflow scheduler
-│   ├── local/
-│   │   └── runtime.{h,cpp}               # Single-process Runtime façade
-│   └── distributed/
-│       ├── node_runtime.{h,cpp}          # Per-node runtime wrapper
-│       ├── cluster/
-│       │   ├── node_registry.{h,cpp}     # Cluster membership + node selection
-│       │   └── cluster_scheduler.{h,cpp} # Cross-node dataflow scheduler
-│       ├── rpc/
-│       │   ├── node_client.h             # Abstract RPC interface
-│       │   ├── inprocess_node_client.h   # In-process stub (testing)
-│       │   └── grpc_node_client.h        # Real gRPC transport implementation
-│       └── proto/
-│           └── orion.proto               # cluster communication definitions
-├── head_main.cpp                         # Cluster Head server entry point
-├── node_main.cpp                         # Worker Node entry point
-├── submit_test.cpp                       # gRPC task submission test
-├── Makefile
-└── LICENSE
-```
+</div>
 
 ---
 
-#### Task (`task.h`)
+## Why Orion?
 
-The fundamental unit of work.
+Compiling large C/C++ graphs on a single machine leaves cluster cores idle, while naive single-process thread pools hit OS kernel contention—in Orion's own single-process `std::system()` benchmark (`tests/benchmark_test.cpp`), macOS parent-process locking degrades 8-thread parallel compilation to **0.95×** (slower than sequential). Moving execution across independent worker processes over gRPC removes that bottleneck, scaling a 64-module wide DAG to **3.94×** on 4 nodes and compiling **Redis 7.x Core (114 tasks)** in **1.92 s** on 6 nodes (**5.6× speedup**, **93% efficiency**).
 
-```cpp
-struct Task {
-    std::string id;                           // unique identifier / output key
-    std::vector<ObjectRef> deps;              // IDs of required input objects
-    std::function<std::any(const std::vector<std::any>&)> work;
-};
-```
+Distribution alone is brittle if dropped completion RPCs deadlock downstream stages, stragglers drag out tail latency, or stale headers break remote builds. Orion pairs a network-agnostic C++23 core (`src/core/`) with a hardened distributed control plane (`src/distributed/`) built around immutable SHA-256 content addressing, batched Raft replication, adaptive speculation with cancellation, and zero-dependency Prometheus + OpenTelemetry instrumentation.
 
-#### ObjectRef / ObjectId (`object_ref.h`)
-
-A lightweight handle to a future or present result stored in the `ObjectStore`.
-
-```cpp
-struct ObjectRef { ObjectId id; };
-```
-
-#### ObjectStore (`object_store.h/cpp`)
-
-Thread-safe, in-memory key-value store for task results.
-
-| Method | Behaviour |
-|---|---|
-| `put(id, value)` | Store a result; triggers the registered callback |
-| `get(id)` | Non-blocking; returns `std::nullopt` if absent |
-| `get_blocking(id)` | Blocks until the value is available |
-| `set_on_put_callback(fn)` | Notify scheduler when a new object lands |
-
-#### Worker (`worker.h/cpp`)
-
-Owns a single background thread. Dequeues tasks, resolves dependency values from the object store, and invokes `task.work`. Supports **work-stealing friendly** queueing via mutex + condition variable.
-
-| Method | Behaviour |
-|---|---|
-| `submit(task)` → `ObjectRef` | Enqueue a task; returns its output ref |
-| `start()` / `stop()` | Lifecycle control |
-
-#### Scheduler (`scheduler.h/cpp`)
-
-Dataflow scheduler that sits between callers and workers.
-
-- Tracks all submitted tasks in a `pending` map
-- When `on_object_created` fires, re-evaluates readiness of waiting tasks
-- Dispatches ready tasks to workers via **round-robin**
+| Capability | How Orion Does It | What You Get |
+| :--- | :--- | :--- |
+| **Dataflow Scheduling** | `ClusterScheduler` uses **Plan-then-Dispatch**: scans `pending_` under `mu_`, picks nodes via `NodeRegistry` O(1) round-robin, drops `mu_`, and fans out `ExecuteTask` RPCs in parallel (`std::async`). | Lock-free RPC concurrency across wide build stages without head-of-line scheduling stalls. |
+| **Raft HA Control Plane** | 3-replica `RaftConsensus` group (`RequestVote`, `AppendEntries`) with group-commit batching (`kMaxBatchSize = 128`, `kMaxBatchWait = 10 ms`), leader redirects, and `--standalone` bypass. | Linearized task log across head replicas with automatic `WhoIsLeader` failover and zero-overhead local mode. |
+| **Merkle Cache & CAS** | `ActionCache::compute_action_hash` hashes `orion/v7 \| fn \| args \| sorted(dep::hash) \| platform`; `CasStore` streams 64 KB chunks via `CasService` and runs a 10 s 3-pass TTL/LRU/Blob-GC sweep. | Instant cache short-circuiting (`0 ms` worker execution on hit) and missing-header-free builds via Global Context Uplift. |
+| **Speculation & Integrity** | `LatencyTracker` (100-sample sliding window) flags stragglers past `max(2× median, 1000 ms)` (5 s cold default), clones on a distinct node, locks `canonical_hashes_`, and fires `CancelTask` to the loser. | Tail-latency mitigation plus SHA-256 poisonous-worker detection (`orion_integrity_mismatches_total`). |
+| **Hardened Fault Recovery** | 2 s heartbeats / 10 s TTL eviction (`on_node_evicted`), `__ORION_TASK_FAILED__` fast sentinel, 120 s hard/dep timeouts, and 3-attempt jittered exponential backoff (`100 ms` base, `30 s` cap) into `dead_letter_`. | Silent node crashes and dropped RPCs (10× `ReportObjectCreated` retries) recover automatically or cascade-fail fast. |
+| **Built-In Observability** | Zero-dep BSD-socket `HttpServer` (`:9090` `/metrics`, `/cluster`, `/healthz`), 16 atomic Prometheus counters, JSON logs with thread-local `trace_id`, and `OtlpExporter` (`:4318`) -> Tempo, Loki, Prometheus, Grafana. | Live cluster state, per-task DAG trace lineage, and pre-provisioned `Orion Cluster Dashboard (v2)` in Kubernetes. |
 
 ---
 
-### Local Layer (`src/local/`)
+## Architecture in Motion
 
-#### Runtime (`runtime.h/cpp`)
-
-A single-process, batteries-included entry point. Owns the object store, N workers, and the scheduler—hiding all wiring from the caller.
-
-```cpp
-orion::Runtime rt(4);           // 4 worker threads
-
-orion::Task t{"square", {}, [](const std::vector<std::any>&) -> std::any {
-    return 6 * 6;
-}};
-
-auto ref = rt.submit(t);
-rt.wait(ref);
-
-int result = std::any_cast<int>(rt.get(ref)); // 36
-rt.shutdown();
-```
-
----
-
-### Distributed Layer (`src/distributed/`)
-
-#### NodeRuntime (`node_runtime.h/cpp`)
-
-Represents a single physical (or logical) node in the cluster. Wraps a `Local::Runtime` and will eventually host an RPC server.
-
-- Auto-generates a unique `node_id` on construction
-- Calls `register_with_cluster()` on `start()` (currently logs; RPC hook is stubbed for Phase 2)
-- Configurable worker count and port number
-
-#### NodeRegistry (`cluster/node_registry.h/cpp`)
-
-Maintains the live set of nodes known to the cluster.
-
-| Method | Behaviour |
-|---|---|
-| `register_node(info)` | Add or update a node |
-| `remove_node(id)` | Mark a node dead |
-| `heartbeat(id)` | Update liveness (future: TTL-based eviction) |
-| `pick_node()` | Round-robin node selection |
-
-`NodeInfo` carries `node_id`, `address` (`host:port`), `available_workers`, and an `alive` flag.
-
-#### ClusterScheduler (`cluster/cluster_scheduler.h/cpp`)
-
-Cluster-wide counterpart to the local `Scheduler`.
-
-- Accepts tasks via `submit(task)`
-- Gates dispatch on dep readiness (checks internal `global_objects_` map)
-- **Plan-then-Dispatch Model**: Decouples dependency resolution from network I/O to prevent deadlocks and optimize throughput.
-- **Speculative Execution**: Monitors task latency and dispatches "clones" to bypass node stragglers.
-- **Integrity Verification**: Verifies SHA-256 hashes of results against expected values to prevent the "Poisonous Worker" problem.
-
-```
-ClusterScheduler::submit(task)
-    └── schedule()
-            ├── deps_ready_?  [check object_locations_]
-            ├── registry_.pick_node()
-            ├── client_.submit_task(node_id, task)
-            └── on_object_created(task.id, node_id)
-```
-
-#### NodeClient (`rpc/node_client.h`)
-
-Abstract interface for sending tasks to a node.
-
-```cpp
-class NodeClient {
-public:
-    virtual ObjectRef submit_task(const std::string& node_id, Task task) = 0;
-};
-```
-
-#### InProcessNodeClient (`rpc/inprocess_node_client.h`)
-
-Concrete `NodeClient` for testing and single-binary cluster simulation. Holds raw pointers to `NodeRuntime` instances and routes calls directly — no network involved.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>1. Plan-then-Dispatch DAG Execution & Global Context Uplift</b><br />
+      <img src="docs/diagrams/animated/01-dag-plan-dispatch.gif" alt="Animated flow of Global Context Uplift to CAS, lock-free parallel ExecuteTask fan-out across three worker sandboxes, dependency unlock of link_app, and final binary fetch" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <b>2. Merkle Action Cache (Miss vs Instant Short-Circuit Hit)</b><br />
+      <img src="docs/diagrams/animated/02-merkle-action-cache.gif" alt="Animated comparison of Build 1 cache miss compiling in a worker sandbox and linking CAS action hash versus Build 2 cache hit refreshing LRU and skipping Raft and workers" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>3. Adaptive Speculation, CancelTask & SHA-256 Integrity Guard</b><br />
+      <img src="docs/diagrams/animated/03-speculative-integrity.gif" alt="Animated straggler detection in LatencyTracker launching a speculative clone on node-2, locking canonical SHA-256 hash, cancelling node-1, and rejecting a mismatched digest" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <b>4. Raft Batched Quorum Commit & Dead-Node Reclamation</b><br />
+      <img src="docs/diagrams/animated/04-raft-failover-reclaim.gif" alt="Animated 3-replica Raft batched AppendEntries quorum commit, worker crash exceeding 10s heartbeat TTL, eviction callback reclaiming in-flight task with jittered backoff, and recovery on node-2" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Usage Examples
+## System Architecture
 
-### Multi-node cluster (gRPC)
+<img src="docs/diagrams/01-system-architecture.svg" alt="Orion end-to-end distributed architecture showing orion_client, 3-replica Raft ClusterHead with ClusterScheduler and CasStore, sandboxed Worker Fleet, and OTLP observability plane" width="100%" />
 
-Start the cluster head server:
+<details>
+<summary><b>Browse all Architecture Diagrams (SVG + Editable Excalidraw)</b></summary>
 
+<br />
+
+| # | Diagram | Vector SVG | Editable Excalidraw |
+| :---: | :--- | :---: | :---: |
+| 01 | **End-to-End Distributed Build & Execution Architecture** | [SVG](docs/diagrams/01-system-architecture.svg) | [Excalidraw](docs/diagrams/01-system-architecture.excalidraw) |
+| 02 | **Three-Tier Layered Runtime & Pluggable Transport Boundary** | [SVG](docs/diagrams/02-layered-core-runtime.svg) | [Excalidraw](docs/diagrams/02-layered-core-runtime.excalidraw) |
+| 03 | **Merkle Action Cache, Global Context Uplift & Streaming CAS** | [SVG](docs/diagrams/03-merkle-cas-pipeline.svg) | [Excalidraw](docs/diagrams/03-merkle-cas-pipeline.excalidraw) |
+| 04 | **Raft Consensus, Batched Log Replication & Leader Failover** | [SVG](docs/diagrams/04-raft-ha-control-plane.svg) | [Excalidraw](docs/diagrams/04-raft-ha-control-plane.excalidraw) |
+| 05 | **Hardened Scheduler: Speculation, Integrity Guard & Fault Reclamation** | [SVG](docs/diagrams/05-resilience-speculation-engine.svg) | [Excalidraw](docs/diagrams/05-resilience-speculation-engine.excalidraw) |
+| 06 | **Kubernetes Cluster Topology & OpenTelemetry Observability Stack** | [SVG](docs/diagrams/06-observability-k8s-topology.svg) | [Excalidraw](docs/diagrams/06-observability-k8s-topology.excalidraw) |
+
+<br />
+
+#### 02 · Three-Tier Layered Runtime & Transport Boundary
+<img src="docs/diagrams/02-layered-core-runtime.svg" alt="Orion three-tier architecture from core dataflow engine to local runtime and pluggable InProcess vs gRPC NodeClient" width="100%" />
+
+#### 03 · Merkle Action Cache, Global Context Uplift & Streaming CAS
+<img src="docs/diagrams/03-merkle-cas-pipeline.svg" alt="Orion Merkle action hashing pipeline, cache hit vs miss path, 64KB CAS streaming, and 3-pass TTL/LRU/GC sweep" width="100%" />
+
+#### 04 · Raft Consensus, Batched Log Replication & Leader Failover
+<img src="docs/diagrams/04-raft-ha-control-plane.svg" alt="Orion 3-replica Raft consensus control plane with group-commit batching and leader redirection" width="100%" />
+
+#### 05 · Hardened Scheduler: Speculation, Integrity Guard & Fault Reclamation
+<img src="docs/diagrams/05-resilience-speculation-engine.svg" alt="Orion ClusterScheduler Plan-then-Dispatch, adaptive speculation, CancelTask, SHA-256 verification, and 4-path fault reclamation into retry/DLQ" width="100%" />
+
+#### 06 · Kubernetes Cluster Topology & OpenTelemetry Observability Stack
+<img src="docs/diagrams/06-observability-k8s-topology.svg" alt="Orion Kubernetes 3-head StatefulSet, 6-worker Deployment, RWX PVC, and OTLP Collector feeding Tempo, Loki, Prometheus, and Grafana" width="100%" />
+
+</details>
+
+---
+
+## Quick Start
+
+Requires **C++23** (`clang++` default or `CXX=g++`), POSIX `pthreads`, and **gRPC / Protobuf** (`pkg-config grpc++ protobuf`).
+
+### 1. Local Single-Process Build Smoke Test
 ```bash
-./head 50050
+make build_test && ./build_test
 ```
 
-Start one or more worker nodes in separate terminals:
-
+### 2. Multi-Node gRPC Cluster & Makefile Build Client
 ```bash
+# Build control plane, worker daemon, and distributed Makefile client
+make head node orion_client
+
+# Terminal 1 — Start Cluster Head (gRPC :50050, HTTP observability :9090; add --standalone to bypass Raft)
+./head 50050 9090 head-0 127.0.0.1:50050
+
+# Terminals 2..3 — Start isolated worker nodes (connects to head :50050, serves NodeService on :6001/:6002)
 ./node 50050 6001 node-1
 ./node 50050 6002 node-2
+
+# Terminal 4 — Uplift project context to CAS & execute Makefile DAG across the cluster
+./orion_client --head 127.0.0.1:50050 --dir /path/to/c_project
+
+# Inspect live cluster JSON state, Prometheus counters, or health probe
+curl -s http://127.0.0.1:9090/cluster
+curl -s http://127.0.0.1:9090/metrics
+curl -s http://127.0.0.1:9090/healthz
 ```
 
-Submit test tasks to the cluster:
-
+### 3. Docker & Kubernetes (3-Replica Raft HA + 6 Workers + OTel/Grafana)
 ```bash
-./submit_test 50050
+docker build -t orion-build:latest .
+kubectl apply -f k8s/storage.yaml -f k8s/head-deployment.yaml -f k8s/node-deployment.yaml
+kubectl apply -f k8s/observability-stack.yaml
 ```
 
-### Single-process Debug (Local Runtime)
+### CLI & Runtime Configuration
+| Binary | Arguments / Flags | Environment Variables |
+| :--- | :--- | :--- |
+| `./head` | `[port] [metrics_port] [node_id] [reachable_addr] [peer_id:host:port ...] [--standalone]` (defaults: `50050`, `9090`, `head-50050`) | `OTEL_COLLECTOR_HOST` (default: `otel-collector`, port `4318`) |
+| `./node` | `[head_port] [node_port] [node_id]` (defaults: `50050`, `6001`, `node-1`) | `HEAD_HOST`, `POD_IP`, `ORION_SANDBOX_DIR` (default: `storage/sandboxes/`), `OTEL_COLLECTOR_HOST` |
+| `./orion_client` | `[target] [--head host:port] [--dir path] [--retries N] [--timeout sec]` (defaults: `127.0.0.1:50050`, `.`, `15`, `20`) | — |
 
-```cpp
+---
 
-    NodeRuntime n1(2, 5001);
-    NodeRuntime n2(2, 5002);
+## Codebase Map
 
-    n1.start();
-    n2.start();
-
-    NodeRegistry registry;
-    registry.register_node({"node-1", "localhost:5001", 2, true});
-    registry.register_node({"node-2", "localhost:5002", 2, true});
-
-    InProcessNodeClient client;
-    client.add_node("node-1", &n1);
-    client.add_node("node-2", &n2);
-
-    ClusterScheduler cluster(registry, client);
-
-    // Task A
-    orion::Task t1{
-        "A",
-        {},
-        [](const std::vector<std::any>&) -> std::any { return 10; }
-    };
-
-    // Task B depends on A
-    orion::Task t2{
-        "B",
-        {orion::ObjectRef{"A"}},
-        [](std::vector<std::any> args) -> std::any {
-            int a = std::any_cast<int>(args[0]);
-            return a + 32;
-        }
-    };
-
-    cluster.submit(t1);
-    cluster.submit(t2);
-
-    // In v0.2 we assumed locations at dispatch time;
-    // real completion tracking comes next (heartbeats/object reports).
-    // For now you can just sleep or block at node-local store if you expose it.
-
-    std::cout << "Cluster scheduled tasks.\n";
-
-    n1.stop();
-    n2.stop();
-```
-
-### Multi-node cluster (in-process simulation)
-
-```cpp
-using namespace orion::distributed;
-
-NodeRuntime n1(2, 5001), n2(2, 5002);
-n1.start(); n2.start();
-
-NodeRegistry registry;
-registry.register_node({"node-1", "localhost:5001", 2, true});
-registry.register_node({"node-2", "localhost:5002", 2, true});
-
-InProcessNodeClient client;
-client.add_node("node-1", &n1);
-client.add_node("node-2", &n2);
-
-ClusterScheduler cluster(registry, client);
-
-// Task A: no deps
-orion::Task t1{"A", {}, [](const std::vector<std::any>&) -> std::any { return 10; }};
-
-// Task B: depends on A
-orion::Task t2{"B", {orion::ObjectRef{"A"}},
-    [](std::vector<std::any> args) -> std::any {
-        return std::any_cast<int>(args[0]) + 32; // 42
-    }};
-
-cluster.submit(t1);
-cluster.submit(t2);
-
-n1.stop(); n2.stop();
+```text
+Orion/
+├── src/
+│   ├── head_main.cpp                   # ClusterHead + RaftService + CasService gRPC server & :9090 HTTP server
+│   ├── node_main.cpp                   # Worker daemon hosting NodeService, WorkerPool sandboxes & OTLP metrics
+│   ├── client_main.cpp                 # orion_client CLI: Makefile DAG parser, Merkle hashing & Global Context Uplift
+│   ├── main.cpp                        # In-process multi-node dependency-chaining demo
+│   ├── core/                           # Network-agnostic dataflow engine: Task, ObjectRef, ObjectStore, Worker, Scheduler
+│   ├── local/                          # Single-process Runtime façade (runtime.{h,cpp})
+│   ├── build_engine/                   # Templated C++ BuildTarget & Builder<SchedulerType> compile/link DAG helper
+│   └── distributed/
+│       ├── proto/orion.proto           # Protobuf definitions for ClusterHead, CasService, RaftService, NodeService
+│       ├── generated/                  # Generated Protobuf & gRPC C++ stubs
+│       ├── node_runtime.{h,cpp}        # Worker registration, 2s heartbeats, leader redirects & 10x completion retries
+│       ├── node_service_impl.h         # ExecuteTask, CancelTask & GetObject gRPC handlers
+│       ├── worker_pool.h               # Isolated per-worker sandbox thread pool (clean wipe per task)
+│       ├── cluster/                    # ClusterScheduler, RaftConsensus, NodeRegistry, ActionCache, CasStore, LatencyTracker
+│       ├── functions/                  # FunctionRegistry, builtin_functions (shell_execute, add, identity), SHA-256 util
+│       ├── rpc/                        # NodeClient interface, GrpcNodeClient, InProcessNodeClient, CasClient
+│       └── observability/              # Zero-dep HttpServer, atomic Metrics, JSON Logger, Tracer & OtlpExporter
+├── benchmarks/                         # compiler_wide_dag, universal_cmake_orchestrator, test_project_dag, simple_task_test
+├── tests/                              # build_test, build_cluster_test, build_complex_test, benchmark_test
+├── k8s/                                # 3-head StatefulSet, 6-worker Deployment, RWX PVC & OTel/Tempo/Loki/Prom/Grafana
+├── docs/                               # Architecture hero visual, 6 SVG + Excalidraw diagrams & 4 animated GIFs
+├── scripts/generate_visuals.py         # Self-contained generator for all diagrams and supersampled GIFs
+├── Makefile                            # Release, Debug, ASan (*_asan) & TSan (*_tsan) build targets
+└── Dockerfile                          # Multi-stage Ubuntu 24.04 container image (head, node, orion_client)
 ```
 
 ---
 
-## Benchmarks: Scaling Redis Core
+## Documentation, Visuals & Verification
 
-Orion was validated against the **Redis 7.x** codebase (114 core tasks). By implementing a **Global Context Uplift** strategy (multi-threaded pre-provisioning of the entire source tree to worker sandboxes), we achieved near-linear scaling.
-
-| Configuration | Tasks | Total Time | Speedup | Efficiency |
-| :--- | :---: | :---: | :---: | :---: |
-| **1-Node Baseline** | 114 | 10.74 seconds | 1.0x | 100% |
-| **6-Node Cluster** | 114 | **1.92 seconds** | **5.6x** | **93%** |
-
-### Key Scalability Features:
-- **Global Context Uplift**: Eliminates "header not found" errors by ensuring worker sandboxes are identical to the project root.
-- **gRPC Multiplexing**: Persistent channels prevent port exhaustion under high task concurrency (50+ tasks/sec).
-- **DAG Extraction**: Python-based automation for mapping arbitrary C/C++ projects into Orion distributed graphs.
-
----
-
-
-## Building
-
-Requires **C++23** and a POSIX-compatible system (pthreads).
-
-```bash
-# Build with Make (recommended)
-make
-
-# Clean
-make clean
-```
-
-The Makefile uses `clang++` with `-std=c++23 -O2 -pthread`. To use GCC:
-
-```bash
-CXX=g++ make
-```
-
----
-
-## Design Principles
-
-1. **Dataflow semantics** — tasks run when their inputs exist, not when the caller says so
-2. **Layered design** — core engine is network-agnostic; distribution is opt-in
-3. **Thread safety throughout** — mutexes + condition variables at every shared boundary
-4. **Pluggable transport** — `NodeClient` abstraction decouples scheduling from RPC implementation
-5. **Test-friendly** — `InProcessNodeClient` lets you run a full cluster in a single binary
-
----
-
-#### Phase 5 — Orion V2: Production-Grade Reliability (Current)
-
-Orion V2 marks the transition from a research prototype to a production-ready build engine. The core architectural change is the move to **Immutable Content-Addressing** and **Raft-based Consensus**.
-
-- **Raft High Availability**: The `ClusterHead` is now a 3-replica state machine. Using Raft, the head maintains a linearized log of every task submission and metadata update, ensuring no progress is lost on leader failover.
-- **Merkle Action Cache**: Tasks are no longer identified by random IDs. We compute a `action_hash = SHA-256(function_name || args || sorted(input_hashes))`. This "fingerprint" allows for instant cache recovery; if the hash exists in the `ActionCache`, we skip execution entirely.
-- **P2P Distributed CAS**: Worker nodes no longer depend on the head node for dependency files. They fetch blobs directly from the producing node's `CasStore` via gRPC streaming, eliminating the head's network bottleneck.
-
-#### Phase 1 — Core Engine & Local Runtime
-- **The Issue**: Sequential build scripts fail to utilize multi-core hardware and manual dependency management is fragile.
-- **The Solution**: **Dataflow DAG Scheduler**. Built a thread-safe task engine that automatically resolves dependencies and dispatches ready tasks to a worker pool.
-- [x] Core task execution engine (workers, scheduler, object store)
-- [x] Local `Runtime` façade
-- [x] `NodeRuntime` (per-node wrapper with lifecycle management)
-- [x] `NodeRegistry` (cluster membership, round-robin selection, heartbeat stub)
-- [x] `ClusterScheduler` (cross-node dependency tracking and dispatch)
-- [x] `NodeClient` abstraction + `InProcessNodeClient` for in-process testing
-- [x] Multi-node dependency-chaining demo in `main.cpp`
-- [x] **Real RPC transport using gRPC** (`head`, `node`, `submit_test` executables)
-
-#### Phase 2 — gRPC Cluster & Fault Tolerance
-- [x] Real RPC transport (gRPC) replacing `InProcessNodeClient`
-- [x] Node-reported object location confirmations (ReportObjectCreated)
-- [x] Heartbeat-based node liveness (TTL eviction + auto-requeue on dead-node reclaim, Phase 4.6)
-- [x] Task failure handling and retry (dispatch rollback + bounded `ReportObjectCreated` retries + dep-wait timeout + in-flight hard timeout) — see Phase 4.5 hardening pass
-- [x] Task failure handling with fully configurable policies (per-task retry budgets, jittered backoff, DLQ) — Phase 4.6
-- [x] Speculative cancellation (CancelTask RPC + worker-side abort flag) — Phase 4.6
-- [ ] Work-stealing across nodes
-
-#### Phase 3 — Distributed Data Computation (V2)
-- [x] Cross-process object serialization (Protobuf wire format)
-- [x] **Distributed CAS** (shared storage + gRPC fetch_blob)
-- [x] Streaming / chunked object support for large datasets
-
-#### Phase 3.5 — Action Cache (V2)
-- [x] **Merkle Action Hashing**: Command + Input Files + Toolchain hashing
-- [x] **Global Action Cache**: Skip execution on hit
-- [x] Worker-side `GetObject` streaming from CAS
-
-#### Phase 6 — Global Control Store & High Availability (V2)
-- [x] **Raft Consensus**: 3-replica state-machine for head node metadata
-- [x] Persistent GCS with backing store (PV-based Raft logs)
-- [x] Pub/sub object-ready notifications via state-machine replication
-
-#### Phase 7 — Dashboard & Observability
-- **The Issue**: Distributed builds are "black boxes." Pinpointing which node failed or why a specific module is slow requires manual log-diving across dozens of machines.
-- **Production Solution**: **Distributed Tracing & Heatmaps**. Integrate OpenTelemetry to visualize DAG execution, identify "hotspot" nodes, and analyze critical-path latency in real-time.
-- [ ] REST API exposing cluster state (nodes, tasks, object locations)
-- [ ] Web dashboard: live task graph visualisation
-- [ ] Distributed tracing (task lineage)
-
-
-#### Phase 7 — Dashboard & Observability
-- **The Issue**: Distributed builds are "black boxes." Pinpointing which node failed or why a specific module is slow requires manual log-diving across dozens of machines.
-- **Production Solution**: **Distributed Tracing & Heatmaps**. Integrate OpenTelemetry to visualize DAG execution, identify "hotspot" nodes, and analyze critical-path latency in real-time.
-- [ ] REST API exposing cluster state (nodes, tasks, object locations)
-- [ ] Web dashboard: live task graph visualisation
-- [ ] Distributed tracing (task lineage)
-
----
-
-## License
-
-MIT License
-
-## Author
-
-Samarth Mahendra
+- **Performance & Reliability Benchmarks**: [BENCHMARK.md](BENCHMARK.md) — covers Wide DAG (`3.94×` speedup), Deep Staircase DAG (`1.75×` critical-path bound), Redis 7.x Core (`5.6×` on 6 nodes), and the Phase 4.5/4.6 hardening pass.
+- **Editable Visual Architecture Suite**: [docs/diagrams/](docs/diagrams/) — regenerate all 6 SVG/Excalidraw diagrams and 4 animated GIFs offline with `python3 scripts/generate_visuals.py` ([scripts/generate_visuals.py](scripts/generate_visuals.py)).
+- **Cluster & Benchmark Scripts**: `./run.sh` (4-node wide DAG benchmark) and `./run_universal_demo.sh` (after `./generate_heavy_project.sh` to run the 33-task deep/wide CMake DAG).
+- **Sanitizer & Integration Verification**:
+  ```bash
+  make build_test build_cluster_test build_complex_test && ./build_test && ./build_cluster_test && ./build_complex_test
+  make head_asan node_asan orion_client_asan   # AddressSanitizer builds
+  make head_tsan node_tsan orion_client_tsan   # ThreadSanitizer builds
+  ```
+- **License**: [MIT](LICENSE) — Samarth Mahendra

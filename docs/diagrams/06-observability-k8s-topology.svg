@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 740" width="1280" height="740">
+  <defs>
+    <style>
+      .t-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #1d1d1f; }
+      .t-sub   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #6e6e73; }
+      .t-lbl   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1d1d1f; }
+      .t-mono  { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+      .t-pill  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f3f7"/><stop offset="50%" stop-color="#dde1e8"/><stop offset="100%" stop-color="#c3c9d4"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6577"/><stop offset="100%" stop-color="#2e3748"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2438"/><stop offset="100%" stop-color="#0f1422"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fecaca"/><stop offset="55%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fca5a5"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0071e3"/></marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83b28"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/></marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
+  </defs>
+<rect x="0" y="0" width="1280" height="740" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="20" y="16" width="1240" height="64" rx="10" fill="#fbfbfd" stroke="#ebedf2" stroke-width="1"/>
+<rect x="20" y="16" width="5" height="64" rx="2.5" fill="#6d28d9"/>
+<text x="40" y="42" class="t-title" font-size="18">Kubernetes Cluster Topology &amp; OpenTelemetry Observability Stack</text>
+<text x="40" y="64" class="t-sub" font-size="12">k8s/ Manifests · 3-Head StatefulSet + 6-Worker Deployment + RWX PVC · OTLP Collector -&gt; Prometheus, Tempo, Loki, Grafana</text>
+<rect x="20" y="96" width="1240" height="224" rx="14" fill="#f0f9ff" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="34" y="118" class="t-pill" font-size="10.5" fill="#0071e3" letter-spacing="0.06em">KUBERNETES COMPUTE PLANE (K8S/HEAD-DEPLOYMENT.YAML · NODE-DEPLOYMENT.YAML · STORAGE.YAML)</text>
+<g transform="translate(50,160)" filter="url(#cardShadow)">
+<polygon points="10,-8 118,-8 110,0 0,0" fill="#64748b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110,0 118,-8 118,88 110,96" fill="#1e293b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="0" y="0" width="110" height="96" rx="7" fill="url(#rackGrad)" stroke="#334155" stroke-width="1.5"/>
+<rect x="10" y="9" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="13.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="16" r="1.2" fill="#475569"/>
+<circle cx="55" cy="16" r="1.2" fill="#475569"/>
+<circle cx="62" cy="16" r="1.2" fill="#475569"/>
+<circle cx="69" cy="16" r="1.2" fill="#475569"/>
+<circle cx="94" cy="16" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="16" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="29" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="33.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="36" r="1.2" fill="#475569"/>
+<circle cx="55" cy="36" r="1.2" fill="#475569"/>
+<circle cx="62" cy="36" r="1.2" fill="#475569"/>
+<circle cx="69" cy="36" r="1.2" fill="#475569"/>
+<circle cx="94" cy="36" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="36" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="49" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="53.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="56" r="1.2" fill="#475569"/>
+<circle cx="55" cy="56" r="1.2" fill="#475569"/>
+<circle cx="62" cy="56" r="1.2" fill="#475569"/>
+<circle cx="69" cy="56" r="1.2" fill="#475569"/>
+<circle cx="94" cy="56" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="56" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="69" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="73.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="76" r="1.2" fill="#475569"/>
+<circle cx="55" cy="76" r="1.2" fill="#475569"/>
+<circle cx="62" cy="76" r="1.2" fill="#475569"/>
+<circle cx="69" cy="76" r="1.2" fill="#475569"/>
+<circle cx="94" cy="76" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="76" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+</g>
+<text x="106" y="274" text-anchor="middle" class="t-lbl" font-size="12">orion-head (x3)</text>
+<text x="106" y="290" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">StatefulSet :50050</text>
+<rect x="51.8" y="126.0" width="108.4" height="22" rx="11" fill="#fee2e2" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1"/>
+<text x="106.0" y="141.0" text-anchor="middle" class="t-pill" font-size="10" fill="#b83b28">HEADLESS SVC</text>
+<g filter="url(#cardShadow)"><rect x="186" y="146" width="336" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="186" y="146" width="336" height="4" rx="2" fill="#b83b28"/></g>
+<text x="200" y="170" class="t-lbl" font-size="12" fill="#b83b28">Control Plane StatefulSet</text>
+<text x="200" y="190" class="t-mono" font-size="10" fill="#374151">Service: orion-head-service (clusterIP: None)</text>
+<text x="200" y="207" class="t-mono" font-size="10" fill="#374151">Dynamic Raft peer list: orion-head-0..2</text>
+<text x="200" y="224" class="t-mono" font-size="10" fill="#374151">Ports: 50050 (gRPC) · 9090 (HTTP metrics)</text>
+<text x="200" y="241" class="t-mono" font-size="10" fill="#374151">Mounts PVC at /orion-workspace</text>
+<g transform="translate(576,160)" filter="url(#cardShadow)">
+<polygon points="10,-8 118,-8 110,0 0,0" fill="#64748b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110,0 118,-8 118,88 110,96" fill="#1e293b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="0" y="0" width="110" height="96" rx="7" fill="url(#rackGrad)" stroke="#334155" stroke-width="1.5"/>
+<rect x="10" y="9" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="13.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="16" r="1.2" fill="#475569"/>
+<circle cx="55" cy="16" r="1.2" fill="#475569"/>
+<circle cx="62" cy="16" r="1.2" fill="#475569"/>
+<circle cx="69" cy="16" r="1.2" fill="#475569"/>
+<circle cx="94" cy="16" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="16" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="29" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="33.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="36" r="1.2" fill="#475569"/>
+<circle cx="55" cy="36" r="1.2" fill="#475569"/>
+<circle cx="62" cy="36" r="1.2" fill="#475569"/>
+<circle cx="69" cy="36" r="1.2" fill="#475569"/>
+<circle cx="94" cy="36" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="36" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="49" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="53.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="56" r="1.2" fill="#475569"/>
+<circle cx="55" cy="56" r="1.2" fill="#475569"/>
+<circle cx="62" cy="56" r="1.2" fill="#475569"/>
+<circle cx="69" cy="56" r="1.2" fill="#475569"/>
+<circle cx="94" cy="56" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="56" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="10" y="69" width="72" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="16" y="73.5" width="20" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="76" r="1.2" fill="#475569"/>
+<circle cx="55" cy="76" r="1.2" fill="#475569"/>
+<circle cx="62" cy="76" r="1.2" fill="#475569"/>
+<circle cx="69" cy="76" r="1.2" fill="#475569"/>
+<circle cx="94" cy="76" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="76" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+</g>
+<text x="632" y="274" text-anchor="middle" class="t-lbl" font-size="12">orion-node (x6)</text>
+<text x="632" y="290" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">Deployment :6001</text>
+<rect x="581.4" y="126.0" width="101.2" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-opacity="0.35" stroke-width="1"/>
+<text x="632.0" y="141.0" text-anchor="middle" class="t-pill" font-size="10" fill="#15803d">1 CPU / POD</text>
+<g filter="url(#cardShadow)"><rect x="712" y="146" width="338" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="712" y="146" width="338" height="4" rx="2" fill="#15803d"/></g>
+<text x="726" y="170" class="t-lbl" font-size="12" fill="#15803d">Worker Fleet Deployment</text>
+<text x="726" y="190" class="t-mono" font-size="10" fill="#374151">HEAD_HOST=orion-head-0.orion-head-service</text>
+<text x="726" y="207" class="t-mono" font-size="10" fill="#374151">Registers POD_IP:6001 via Downward API</text>
+<text x="726" y="224" class="t-mono" font-size="10" fill="#374151">1 CPU limit/pod for deterministic profiling</text>
+<text x="726" y="241" class="t-mono" font-size="10" fill="#374151">Isolated sandboxes + OTLP metrics push (1s)</text>
+<g transform="translate(1110,166)" filter="url(#cardShadow)">
+<path d="M 0 14 V 70 A 50 13 0 0 0 100 70 V 14 Z" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<ellipse cx="50" cy="14" rx="50" ry="13" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<path d="M 0 33 A 50 12 0 0 0 100 33" fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.3"/>
+<path d="M 0 51 A 50 12 0 0 0 100 51" fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.3"/>
+</g>
+<text x="1160" y="265" text-anchor="middle" class="t-lbl" font-size="12">orion-workspace</text>
+<text x="1160" y="281" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">RWX PVC · 5Gi</text>
+<rect x="20" y="344" width="1240" height="134" rx="14" fill="#f8fafc" stroke="#475569" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="34" y="366" class="t-pill" font-size="10.5" fill="#475569" letter-spacing="0.06em">IN-PROCESS ZERO-DEPENDENCY INSTRUMENTATION (SRC/DISTRIBUTED/OBSERVABILITY/)</text>
+<g filter="url(#cardShadow)"><rect x="40" y="378" width="276" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="40" y="378" width="276" height="4" rx="2" fill="#0071e3"/></g>
+<text x="54" y="402" class="t-lbl" font-size="12" fill="#0071e3">HttpServer (:9090)</text>
+<text x="54" y="422" class="t-mono" font-size="10" fill="#374151">BSD-socket GET-only HTTP/1.1</text>
+<text x="54" y="439" class="t-mono" font-size="10" fill="#374151">/metrics · /cluster · /healthz</text>
+<g filter="url(#cardShadow)"><rect x="342" y="378" width="286" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="342" y="378" width="286" height="4" rx="2" fill="#15803d"/></g>
+<text x="356" y="402" class="t-lbl" font-size="12" fill="#15803d">Metrics Registry</text>
+<text x="356" y="422" class="t-mono" font-size="10" fill="#374151">16 lock-free atomic uint64 counters</text>
+<text x="356" y="439" class="t-mono" font-size="10" fill="#374151">tasks, retries, spec, evictions, DLQ</text>
+<g filter="url(#cardShadow)"><rect x="654" y="378" width="286" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="654" y="378" width="286" height="4" rx="2" fill="#b45309"/></g>
+<text x="668" y="402" class="t-lbl" font-size="12" fill="#b45309">Tracer &amp; JSON Logger</text>
+<text x="668" y="422" class="t-mono" font-size="10" fill="#374151">128-bit tr-* / 64-bit sp-* IDs</text>
+<text x="668" y="439" class="t-mono" font-size="10" fill="#374151">Propagated in proto TraceContext</text>
+<g filter="url(#cardShadow)"><rect x="966" y="378" width="274" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="966" y="378" width="274" height="4" rx="2" fill="#6d28d9"/></g>
+<text x="980" y="402" class="t-lbl" font-size="12" fill="#6d28d9">OtlpExporter</text>
+<text x="980" y="422" class="t-mono" font-size="10" fill="#374151">Raw socket POST to :4318</text>
+<text x="980" y="439" class="t-mono" font-size="10" fill="#374151">10-span batches + 1s metric push</text>
+<rect x="20" y="504" width="1240" height="218" rx="14" fill="#faf5ff" stroke="#6d28d9" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="34" y="526" class="t-pill" font-size="10.5" fill="#6d28d9" letter-spacing="0.06em">OBSERVABILITY NAMESPACE (K8S/OBSERVABILITY-STACK.YAML)</text>
+<g transform="translate(56,566)" filter="url(#cardShadow)">
+<rect x="17" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="17" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="35" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="35" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="53" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="53" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="71" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="71" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="10" y="10" width="78" height="78" rx="11" fill="url(#rackGrad)" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="21" y="21" width="56" height="56" rx="7" fill="#0f172a" stroke="#6d28d9" stroke-width="1.8"/>
+<text x="49" y="53" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="700" fill="#e2e8f0">OTLP</text>
+</g>
+<text x="105" y="681" text-anchor="middle" class="t-lbl" font-size="12">OTel Collector</text>
+<text x="105" y="697" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">:4318 HTTP · :4317 gRPC</text>
+<g filter="url(#cardShadow)"><rect x="230" y="550" width="224" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="230" y="550" width="224" height="4" rx="2" fill="#b45309"/></g>
+<text x="244" y="574" class="t-lbl" font-size="12" fill="#b45309">Tempo (Traces)</text>
+<text x="244" y="594" class="t-mono" font-size="10" fill="#374151">OTLP gRPC :4317</text>
+<text x="244" y="611" class="t-mono" font-size="10" fill="#374151">Query HTTP :3200</text>
+<text x="244" y="628" class="t-mono" font-size="10" fill="#374151">Local WAL + traces</text>
+<text x="244" y="645" class="t-mono" font-size="10" fill="#374151">Task DAG lineage</text>
+<g filter="url(#cardShadow)"><rect x="482" y="550" width="224" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="482" y="550" width="224" height="4" rx="2" fill="#0284c7"/></g>
+<text x="496" y="574" class="t-lbl" font-size="12" fill="#0284c7">Loki (Logs)</text>
+<text x="496" y="594" class="t-mono" font-size="10" fill="#374151">OTLP HTTP :3100</text>
+<text x="496" y="611" class="t-mono" font-size="10" fill="#374151">JSON log ingestion</text>
+<text x="496" y="628" class="t-mono" font-size="10" fill="#374151">Correlates trace_id</text>
+<text x="496" y="645" class="t-mono" font-size="10" fill="#374151">Head + worker logs</text>
+<g filter="url(#cardShadow)"><rect x="734" y="550" width="224" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="734" y="550" width="224" height="4" rx="2" fill="#b83b28"/></g>
+<text x="748" y="574" class="t-lbl" font-size="12" fill="#b83b28">Prometheus (TSDB)</text>
+<text x="748" y="594" class="t-mono" font-size="10" fill="#374151">Scrapes :8889 (5s)</text>
+<text x="748" y="611" class="t-mono" font-size="10" fill="#374151">TSDB on 2Gi PVC</text>
+<text x="748" y="628" class="t-mono" font-size="10" fill="#374151">Port :9090 PromQL</text>
+<text x="748" y="645" class="t-mono" font-size="10" fill="#374151">16 orion_* counters</text>
+<g filter="url(#cardShadow)"><rect x="996" y="550" width="244" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="996" y="550" width="244" height="4" rx="2" fill="#15803d"/></g>
+<text x="1010" y="574" class="t-lbl" font-size="12" fill="#15803d">Grafana (UI)</text>
+<text x="1010" y="594" class="t-mono" font-size="10" fill="#374151">Port :3000 (1Gi PVC)</text>
+<text x="1010" y="611" class="t-mono" font-size="10" fill="#374151">Auto-provisioned v2</text>
+<text x="1010" y="628" class="t-mono" font-size="10" fill="#374151">Build rate &amp; cache %</text>
+<text x="1010" y="645" class="t-mono" font-size="10" fill="#374151">Online worker stat</text>
+<path d="M 526 218 L 570 218" fill="none" stroke="#0071e3" stroke-width="2.2" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)" stroke-linecap="round"/>
+<path d="M 1054 218 L 1102 218" fill="none" stroke="#b45309" stroke-width="2.2" marker-start="url(#arrAmber)" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<path d="M 1102 464 L 1102 490 L 106 490 L 106 560" fill="none" stroke="#6d28d9" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrViolet)" stroke-linecap="round"/>
+<rect x="441.4" y="478.0" width="317.2" height="21" rx="10.5" fill="#ffffff" stroke="#6d28d9" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="600.0" y="492.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#6d28d9">OTLP HTTP :4318 (/v1/traces, /v1/metrics)</text>
+<path d="M 164 614 L 224 614" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<path d="M 454 624 L 478 624" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrSlate)" stroke-linecap="round"/>
+<path d="M 706 624 L 730 624" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrSlate)" stroke-linecap="round"/>
+<path d="M 958 624 L 990 624" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+</svg>

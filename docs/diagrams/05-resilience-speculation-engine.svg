@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 740" width="1280" height="740">
+  <defs>
+    <style>
+      .t-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #1d1d1f; }
+      .t-sub   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #6e6e73; }
+      .t-lbl   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1d1d1f; }
+      .t-mono  { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+      .t-pill  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f3f7"/><stop offset="50%" stop-color="#dde1e8"/><stop offset="100%" stop-color="#c3c9d4"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6577"/><stop offset="100%" stop-color="#2e3748"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2438"/><stop offset="100%" stop-color="#0f1422"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fecaca"/><stop offset="55%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fca5a5"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0071e3"/></marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83b28"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/></marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
+  </defs>
+<rect x="0" y="0" width="1280" height="740" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="20" y="16" width="1240" height="64" rx="10" fill="#fbfbfd" stroke="#ebedf2" stroke-width="1"/>
+<rect x="20" y="16" width="5" height="64" rx="2.5" fill="#15803d"/>
+<text x="40" y="42" class="t-title" font-size="18">Hardened Scheduler: Speculation, Integrity Guard &amp; Fault Reclamation</text>
+<text x="40" y="64" class="t-sub" font-size="12">Plan-then-Dispatch · Adaptive LatencyTracker · CancelTask Loser Abort · SHA-256 Poisonous-Worker Check · Retry/DLQ</text>
+<rect x="20" y="96" width="376" height="300" rx="14" fill="#f0f9ff" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="34" y="118" class="t-pill" font-size="10.5" fill="#0071e3" letter-spacing="0.06em">1 · PLAN-THEN-DISPATCH LOOP</text>
+<g filter="url(#cardShadow)"><rect x="38" y="134" width="340" height="174" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="38" y="134" width="340" height="4" rx="2" fill="#0071e3"/></g>
+<text x="52" y="158" class="t-lbl" font-size="12" fill="#0071e3">Lock-Free Parallel Dispatch</text>
+<text x="52" y="178" class="t-mono" font-size="10" fill="#374151">Under mu_: scan pending_ queue</text>
+<text x="52" y="195" class="t-mono" font-size="10" fill="#374151">1. Cascade failed_objects_ -&gt; fail</text>
+<text x="52" y="212" class="t-mono" font-size="10" fill="#374151">2. Check deps_ready_internal_()</text>
+<text x="52" y="229" class="t-mono" font-size="10" fill="#374151">3. Honor not_before_ backoff time</text>
+<text x="52" y="246" class="t-mono" font-size="10" fill="#374151">4. pick_node() -&gt; record in_flight_</text>
+<text x="52" y="263" class="t-mono" font-size="10" fill="#374151">Drop mu_: parallel std::async RPC</text>
+<rect x="40.0" y="330.0" width="338.0" height="22" rx="11" fill="#f1f5f9" stroke="#475569" stroke-opacity="0.35" stroke-width="1"/>
+<text x="209.0" y="345.0" text-anchor="middle" class="t-pill" font-size="10" fill="#475569">1s Monitor Thread: Evict -&gt; Speculate -&gt; Timeouts -&gt; Schedule</text>
+<rect x="436" y="96" width="824" height="300" rx="14" fill="#fffbeb" stroke="#b45309" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="450" y="118" class="t-pill" font-size="10.5" fill="#b45309" letter-spacing="0.06em">2 · ADAPTIVE SPECULATIVE EXECUTION, CANCELLATION &amp; SHA-256 GUARD</text>
+<g filter="url(#cardShadow)"><rect x="456" y="134" width="260" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="456" y="134" width="260" height="4" rx="2" fill="#b45309"/></g>
+<text x="470" y="158" class="t-lbl" font-size="12" fill="#b45309">LatencyTracker Straggler</text>
+<text x="470" y="178" class="t-mono" font-size="10" fill="#374151">Sliding window: 100 samples/fn</text>
+<text x="470" y="195" class="t-mono" font-size="10" fill="#374151">Threshold: max(2x median, 1000ms)</text>
+<text x="470" y="212" class="t-mono" font-size="10" fill="#374151">Cold-start default: 5s (&lt;5 samples)</text>
+<text x="470" y="229" class="t-mono" font-size="10" fill="#374151">Clone placed on distinct alive node</text>
+<g filter="url(#cardShadow)"><rect x="738" y="134" width="250" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="738" y="134" width="250" height="4" rx="2" fill="#b83b28"/></g>
+<text x="752" y="158" class="t-lbl" font-size="12" fill="#b83b28">SHA-256 Integrity Check</text>
+<text x="752" y="178" class="t-mono" font-size="10" fill="#374151">First completer sets canonical_hash</text>
+<text x="752" y="195" class="t-mono" font-size="10" fill="#374151">Clone reports same SHA-256 -&gt; OK</text>
+<text x="752" y="212" class="t-mono" font-size="10" fill="#374151">Mismatch -&gt; CRITICAL + reject clone</text>
+<text x="752" y="229" class="t-mono" font-size="10" fill="#374151">Counter: integrity_mismatches_total</text>
+<g filter="url(#cardShadow)"><rect x="1008" y="134" width="232" height="152" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1008" y="134" width="232" height="4" rx="2" fill="#15803d"/></g>
+<text x="1022" y="158" class="t-lbl" font-size="12" fill="#15803d">Speculative CancelTask</text>
+<text x="1022" y="178" class="t-mono" font-size="10" fill="#374151">Losing node -&gt; pending_cancels_</text>
+<text x="1022" y="195" class="t-mono" font-size="10" fill="#374151">cancel_worker drains every 250ms</text>
+<text x="1022" y="212" class="t-mono" font-size="10" fill="#374151">CancelTask RPC (2s deadline)</text>
+<text x="1022" y="229" class="t-mono" font-size="10" fill="#374151">Worker aborts before execution</text>
+<rect x="460.0" y="318.0" width="776.0" height="22" rx="11" fill="#fef3c7" stroke="#b45309" stroke-opacity="0.35" stroke-width="1"/>
+<text x="848.0" y="333.0" text-anchor="middle" class="t-pill" font-size="10" fill="#b45309">Speculative Win -&gt; increments orion_speculative_wins_total &amp; orion_cancels_sent_total</text>
+<rect x="20" y="422" width="1240" height="300" rx="14" fill="#fff7f6" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="34" y="444" class="t-pill" font-size="10.5" fill="#b83b28" letter-spacing="0.06em">3 · FOUR-PATH FAILURE RECLAMATION, JITTERED EXPONENTIAL BACKOFF &amp; DEAD-LETTER QUEUE</text>
+<g filter="url(#cardShadow)"><rect x="40" y="458" width="380" height="54" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-opacity="0.55" stroke-width="1.5"/><rect x="40" y="458" width="7" height="54" rx="3.5" fill="#dc2626"/><circle cx="402" cy="476" r="4.5" fill="#ef4444"/><circle cx="402" cy="476" r="8" fill="#ef4444" fill-opacity="0.22"/></g>
+<text x="58" y="480" class="t-lbl" font-size="12" fill="#dc2626">1. Dispatch RPC Failure</text>
+<text x="58" y="500" class="t-mono" font-size="9.8" fill="#374151">submit_task=false -&gt; remove_node + rollback</text>
+<g filter="url(#cardShadow)"><rect x="40" y="522" width="380" height="54" rx="11" fill="#ffffff" stroke="#b45309" stroke-opacity="0.55" stroke-width="1.5"/><rect x="40" y="522" width="7" height="54" rx="3.5" fill="#b45309"/><circle cx="402" cy="540" r="4.5" fill="#22c55e"/><circle cx="402" cy="540" r="8" fill="#22c55e" fill-opacity="0.22"/></g>
+<text x="58" y="544" class="t-lbl" font-size="12" fill="#b45309">2. Heartbeat TTL Eviction</text>
+<text x="58" y="564" class="t-mono" font-size="9.8" fill="#374151">Node silent &gt; 10s -&gt; on_node_evicted()</text>
+<g filter="url(#cardShadow)"><rect x="40" y="586" width="380" height="54" rx="11" fill="#ffffff" stroke="#b83b28" stroke-opacity="0.55" stroke-width="1.5"/><rect x="40" y="586" width="7" height="54" rx="3.5" fill="#b83b28"/><circle cx="402" cy="604" r="4.5" fill="#22c55e"/><circle cx="402" cy="604" r="8" fill="#22c55e" fill-opacity="0.22"/></g>
+<text x="58" y="608" class="t-lbl" font-size="12" fill="#b83b28">3. Fast Failure Sentinel</text>
+<text x="58" y="628" class="t-mono" font-size="9.8" fill="#374151">__ORION_TASK_FAILED__ -&gt; instant requeue</text>
+<g filter="url(#cardShadow)"><rect x="40" y="650" width="380" height="54" rx="11" fill="#ffffff" stroke="#6d28d9" stroke-opacity="0.55" stroke-width="1.5"/><rect x="40" y="650" width="7" height="54" rx="3.5" fill="#6d28d9"/><circle cx="402" cy="668" r="4.5" fill="#22c55e"/><circle cx="402" cy="668" r="8" fill="#22c55e" fill-opacity="0.22"/></g>
+<text x="58" y="672" class="t-lbl" font-size="12" fill="#6d28d9">4. In-Flight Hard Timeout</text>
+<text x="58" y="692" class="t-mono" font-size="9.8" fill="#374151">Silent crash &gt; 120s -&gt; reaper reclaims</text>
+<g filter="url(#cardShadow)"><rect x="488" y="492" width="336" height="174" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="488" y="492" width="336" height="4" rx="2" fill="#0071e3"/></g>
+<text x="502" y="516" class="t-lbl" font-size="12" fill="#0071e3">Retry Policy (attempt &lt; 3)</text>
+<text x="502" y="536" class="t-mono" font-size="10" fill="#374151">requeue_or_deadletter_locked_()</text>
+<text x="502" y="553" class="t-mono" font-size="10" fill="#374151">Budget: max_attempts_ = 3</text>
+<text x="502" y="570" class="t-mono" font-size="10" fill="#374151">Backoff: 100ms * 2^(a-1) * U(0.5, 1.5)</text>
+<text x="502" y="587" class="t-mono" font-size="10" fill="#374151">Cap: 30,000ms · stored in not_before_</text>
+<text x="502" y="604" class="t-mono" font-size="10" fill="#374151">Counter: orion_retries_total</text>
+<g filter="url(#cardShadow)"><rect x="894" y="492" width="344" height="174" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="894" y="492" width="344" height="4" rx="2" fill="#dc2626"/></g>
+<text x="908" y="516" class="t-lbl" font-size="12" fill="#dc2626">Dead-Letter Queue &amp; Cascade</text>
+<text x="908" y="536" class="t-mono" font-size="10" fill="#374151">attempt &gt;= 3 -&gt; dead_letter_.insert()</text>
+<text x="908" y="553" class="t-mono" font-size="10" fill="#374151">Also inserted into failed_objects_</text>
+<text x="908" y="570" class="t-mono" font-size="10" fill="#374151">Pending dependents cascade-fail fast</text>
+<text x="908" y="587" class="t-mono" font-size="10" fill="#374151">Pending dep wait &gt; 120s -&gt; dep_timeout</text>
+<text x="908" y="604" class="t-mono" font-size="10" fill="#374151">GetTaskStatus returns failed=true</text>
+<path d="M 396 212 L 450 212" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<path d="M 716 212 L 734 212" fill="none" stroke="#b83b28" stroke-width="2.2" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<path d="M 988 212 L 1004 212" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+<path d="M 424 485 L 482 578" fill="none" stroke="#b83b28" stroke-width="1.8" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<path d="M 424 549 L 482 578" fill="none" stroke="#b83b28" stroke-width="1.8" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<path d="M 424 613 L 482 578" fill="none" stroke="#b83b28" stroke-width="1.8" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<path d="M 424 677 L 482 578" fill="none" stroke="#b83b28" stroke-width="1.8" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<path d="M 826 578 L 888 578" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)" stroke-linecap="round"/>
+<rect x="813.6" y="546.0" width="86.8" height="21" rx="10.5" fill="#ffffff" stroke="#dc2626" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="857.0" y="560.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#dc2626">Exhausted</text>
+<path d="M 656 490 L 656 408 L 210 408 L 210 398" fill="none" stroke="#0071e3" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrBlue)" stroke-linecap="round"/>
+<rect x="321.8" y="396.0" width="216.4" height="21" rx="10.5" fill="#ffffff" stroke="#0071e3" stroke-opacity="0.42" stroke-width="1.1"/>
+<text x="430.0" y="410.0" text-anchor="middle" class="t-mono" font-size="9.6" fill="#0071e3">Re-enqueue with not_before_</text>
+</svg>
